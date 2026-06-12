@@ -1,0 +1,128 @@
+<!-- Toolbar (screen only — hidden when printing) -->
+<div class="pdf-toolbar">
+  <button type="button" class="btn btn-primary" (click)="print()">
+    <i class="bi bi-printer"></i> طباعة / حفظ PDF
+  </button>
+  <a class="btn btn-outline-secondary" href="/">رجوع</a>
+</div>
+
+<ng-container *ngIf="card$ | async as card">
+  <div class="pdf-page" dir="rtl">
+
+    <!-- ===== Header: GCC emblem (left) + ZATCA logo (right) ===== -->
+    <header class="doc-header">
+      <div class="gcc-emblem" aria-hidden="true" style="display: flex; justify-content: end;">
+        <img src="../../assets/images/Screenshot 2026-06-12 115303.png" alt="" width="80%">
+      </div>
+
+      <div class="zatca-logo">
+      <img src="../../assets/images/ZATCA-logo.svg" alt="" width="500">
+      </div>
+    </header>
+
+    <!-- ===== Title row ===== -->
+    <div class="title-row">
+      
+      <div class="title-right">
+        <h2 class="port">{{ card.port }}</h2>
+        <h1 class="card-title">{{ card.cardTitle }}</h1>
+      </div>
+      <table class="meta">
+        <tr><td class="lbl">رقم البطاقة</td><td class="sep">:</td><td class="val">{{ card.cardNumber }}</td></tr>
+        <tr><td class="lbl">التاريخ</td><td class="sep">:</td><td class="val">{{ card.date }}</td></tr>
+      </table>
+    </div>
+
+    <!-- ===== Data box ===== -->
+    <div class="data-box">
+      <table class="data-table">
+        <tbody>
+          <tr class="row-head">
+            <td><span class="k">نوع المركبة (الشكل):</span> <span class="v">{{ card.vehicleType }}</span></td>
+            <td class="col-left"><span class="k">حالة المركبة:</span> <span class="v">{{ card.status }}</span></td>
+          </tr>
+          <tr>
+            <td><span class="k">سنة الصنع:</span> <span class="v">{{ card.makeYear }}</span></td>
+            <td class="col-left"><span class="k">حمولة:</span> <span class="v">{{ card.capacity }}</span></td>
+          </tr>
+          <tr>
+            <td><span class="k">بلد الصنع:</span> <span class="v">{{ card.sourceCountry }}</span></td>
+            <td class="col-left"><span class="k">قوة المحرك:</span> <span class="v">{{ card.enginePower }}</span></td>
+          </tr>
+          <tr>
+            <td><span class="k">رقم القاعدة:</span> <span class="v">{{ card.baseNumber }}</span></td>
+            <td class="col-left"><span class="k">الوزن:</span> <span class="v">{{ card.weight }}</span></td>
+          </tr>
+          <tr>
+            <td><span class="k">رقم المحرك:</span> <span class="v">{{ card.engineNumber }}</span></td>
+            <td class="col-left"><span class="k">اسم المستورد / المالك:</span> <span class="v">{{ card.ownerName }}</span></td>
+          </tr>
+          <tr>
+            <td><span class="k">اللون:</span> <span class="v">{{ card.color }}</span></td>
+            <td class="col-left split">
+              <span><span class="k">رقم البيان الجمركي:</span> <span class="v">{{ card.declarationNumber }}</span></span>
+              <span><span class="k">تاريخه:</span> <span class="v">{{ card.declarationDate }}</span></span>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="k">جنسية المالك:</span> <span class="v">{{ card.nationality }}</span></td>
+            <td class="col-left"><span class="k">محل اقامته:</span> <span class="v">{{ card.address }}</span></td>
+          </tr>
+          <tr>
+            <td><span class="k">اللوحة المؤقتة:</span> <span class="v">{{ card.plateNumber }}</span></td>
+            <td class="col-left"><span class="k">ملاحظات السيارة:</span> <span class="v">{{ card.notes }}</span></td>
+          </tr>
+          <!-- Fees / legal row -->
+          <tr class="fees-row">
+            <td class="fees">
+              <div><span class="k">الرسوم الجمركية:</span> <span class="v">{{ card.customsFees }}</span> ريال</div>
+              <div class="fees-text">{{ card.customsFeesText }}</div>
+            </td>
+            <td class="col-left legal">
+              تم طباعة هذه البطاقة بعد انتهاء الاجراءات الجمركية على وساطة النقل
+              الموضحة بعاليه، وبعد التثبت من مستندات ملكيتها لا مانع من إكمال
+              اجراءاتها من قبل المرور بإسم:
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ===== Addressee / approval block ===== -->
+    <div class="approval">
+      <div class="addressee">
+        <span>المكرم مدير مرور <span class="director">{{ card.trafficDirector }}</span></span>
+        <span class="muted">المحترم</span>
+      </div>
+      <p class="greeting">بعد التحية:</p>
+      <p class="request">نأمل اصدار رخصة سير للسيارة الموضحة</p>
+      <p class="rg">مواصفاتها بهذه التسعيرة بإسم: <span class="importer">{{ card.importerName }}</span></p>
+      <p class="rg muted">ضمن الأنظمة والتعليمات المرعية.</p>
+      <p class="role">المستورد</p>
+
+      <div class="sign-row">
+        <div class="sign-right">
+          <div>الإسم: <span class="ul">{{ card.importerName }}</span></div>
+          <div>التاريخ: <span class="ul">&nbsp; / &nbsp; / &nbsp;</span></div>
+        </div>
+        <div class="sign-left">التوقيع:</div>
+      </div>
+    </div>
+
+    <!-- ===== Footer: note / QR / copy info ===== -->
+    <footer class="doc-footer">
+      <div class="foot-note">
+        <div>يجب مراجعة المرور</div>
+        <div>خلال 15 يوماً من تاريخه</div>
+      </div>
+      <div class="qr">
+        <img [src]="qrUrl(card)" alt="QR" />
+      </div>
+      <div class="copy-info">
+        <div><span class="k">رقم النسخة:</span> {{ card.copyNumber }}</div>
+        <div><span class="k">تاريخ الطباعة:</span> {{ card.printDate }}</div>
+      </div>
+    </footer>
+
+  </div>
+</ng-container>

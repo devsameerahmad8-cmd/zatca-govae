@@ -199,3 +199,45 @@ body {
 .footer .bottom-links a {
   text-decoration: underline !important;
 }
+
+/* ---- Print mode for the PDF customs card (/download) ----
+ * PdfCardComponent toggles `pdf-mode` on <body> while it's active. When the
+ * user prints (or "Save as PDF") we isolate the card using the visibility
+ * technique: hide everything, then re-show only the <app-pdf-card> subtree and
+ * pull it to the top of the page. This is far more robust than trying to undo
+ * the app's flex/Bootstrap-column layout (which left the printout blank).
+ * Scoped to body.pdf-mode so printing other pages is unaffected. */
+@media print {
+  body.pdf-mode { background: #fff !important; }
+
+  body.pdf-mode * { visibility: hidden !important; }
+
+  body.pdf-mode app-pdf-card,
+  body.pdf-mode app-pdf-card * { visibility: visible !important; }
+
+  /* The app shell wraps the route in `.body-wrapper.position-relative`, which
+   * would otherwise be the containing block for the absolutely-positioned card
+   * and push it down by the (hidden but space-occupying) sticky header's height
+   * — leaving a big blank gap at the top. Neutralise those positioning contexts
+   * so the card anchors to the actual page top. */
+  body.pdf-mode .body-wrapper,
+  body.pdf-mode .dga-main-container {
+    position: static !important;
+  }
+
+  body.pdf-mode app-pdf-card {
+    position: absolute !important;
+    inset: 0 0 auto 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  /* the on-screen toolbar must not occupy the top of the printed page */
+  body.pdf-mode app-pdf-card .pdf-toolbar { display: none !important; }
+
+  /* margin:0 leaves Chrome no room to draw its own header/footer
+   * (date, URL, page numbers); the page whitespace is provided by the
+   * card's own padding instead (see .pdf-page in the component's print block). */
+  @page { margin: 0; size: A4 portrait; }
+}

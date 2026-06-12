@@ -25,6 +25,15 @@ export interface CustomsCard {
   address: string;
   plateNumber: string;
   notes: string;
+  // Fields that only appear on the printed customs card (PDF view at /download).
+  // Optional so existing data files / localStorage entries stay valid.
+  customsFees?: string;
+  customsFeesText?: string;
+  trafficDirector?: string;
+  importerName?: string;
+  copyNumber?: string;
+  printDate?: string;
+  qrData?: string;
 }
 
 const STORAGE_KEY = 'zatca-customs-card';

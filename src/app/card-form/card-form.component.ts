@@ -45,7 +45,14 @@ export class CardFormComponent {
     { name: 'nationality',       label: 'جنسية المالك' },
     { name: 'address',           label: 'محل اقامته' },
     { name: 'plateNumber',       label: 'لوحة مؤقتة' },
-    { name: 'notes',             label: 'ملاحظات السيارة', type: 'textarea' }
+    { name: 'notes',             label: 'ملاحظات السيارة', type: 'textarea' },
+    { name: 'customsFees',       label: 'الرسوم الجمركية' },
+    { name: 'customsFeesText',   label: 'الرسوم الجمركية (كتابة)', type: 'textarea' },
+    { name: 'trafficDirector',   label: 'مدير المرور' },
+    { name: 'importerName',      label: 'اسم المستورد (للتوقيع)' },
+    { name: 'copyNumber',        label: 'رقم النسخة' },
+    { name: 'printDate',         label: 'تاريخ الطباعة' },
+    { name: 'qrData',            label: 'بيانات رمز QR (رابط/نص)' }
   ];
 
   form = this.buildForm();
