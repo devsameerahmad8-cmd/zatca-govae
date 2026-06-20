@@ -6,6 +6,7 @@
   <a class="btn btn-outline-secondary" href="/">رجوع</a>
 </div>
 
+
 <ng-container *ngIf="card$ | async as card">
   <div class="pdf-page" dir="rtl">
 
@@ -116,7 +117,7 @@
         <div>خلال 15 يوماً من تاريخه</div>
       </div>
       <div class="qr">
-        <img [src]="qrUrl(card)" alt="QR" />
+        <img [src]="'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(qrData)" />
       </div>
       <div class="copy-info">
         <div><span class="k">رقم النسخة:</span> {{ card.copyNumber }}</div>

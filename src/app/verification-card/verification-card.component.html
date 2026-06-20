@@ -38,7 +38,7 @@
         <h3>تم التحقق من البطاقة الجمركية بنجاح</h3>
       </div>
 
-      <ng-container *ngIf="card$ | async as card">
+     <ng-container *ngIf="card as card">
         <div class="d-flex justify-content-between mb-2">
           <div class="doc-titles">
             <h3>{{ card.port }}</h3>

@@ -1,6 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CardService } from '../card.service';
+import { ActivatedRoute } from '@angular/router';
+
+import { Firestore, doc, getDoc } from '@angular/fire/firestore';
+import { CustomsCard } from '../card.service';
 
 @Component({
   selector: 'app-verification-card',
@@ -10,6 +13,29 @@ import { CardService } from '../card.service';
   styleUrl: './verification-card.component.css'
 })
 export class VerificationCardComponent {
-  private cardService = inject(CardService);
-  card$ = this.cardService.card$;
+
+  private route = inject(ActivatedRoute);
+  private firestore = inject(Firestore);
+
+  card: CustomsCard | null = null;
+
+  constructor() {
+    this.loadCard();
+  }
+
+  async loadCard() {
+    const id = this.route.snapshot.paramMap.get('id');
+
+    if (!id) return;
+
+    const docRef = doc(this.firestore, 'cards', id);
+    const snap = await getDoc(docRef);
+
+    if (snap.exists()) {
+      this.card = snap.data() as CustomsCard;
+    } else {
+      this.card = null;
+      console.error('Card not found in Firebase');
+    }
+  }
 }

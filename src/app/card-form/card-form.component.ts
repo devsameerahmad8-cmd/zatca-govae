@@ -56,7 +56,6 @@ export class CardFormComponent {
   ];
 
   form = this.buildForm();
-
   saved = false;
 
   constructor() {
@@ -79,14 +78,32 @@ export class CardFormComponent {
     return this.form.getRawValue() as unknown as CustomsCard;
   }
 
-  save(): void {
+  async save(): Promise<string | null> {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
-      return;
+      return null;
     }
-    this.cardService.save(this.currentCard());
-    this.saved = true;
-    setTimeout(() => (this.saved = false), 2500);
+
+    const card = this.currentCard();
+
+    const id = await this.cardService.save(card);
+
+    if (id) {
+      const qrLink = `http://localhost:4200/verification/${id}`;
+
+      this.form.patchValue({
+        qrData: qrLink
+      });
+
+      this.saved = true;
+      setTimeout(() => (this.saved = false), 2500);
+
+      console.log('Saved + QR:', qrLink);
+
+      return id;
+    }
+
+    return null;
   }
 
   download(): void {
@@ -103,8 +120,11 @@ export class CardFormComponent {
     });
   }
 
-  viewCard(): void {
-    this.save();
-    this.router.navigateByUrl('/');
+  async viewCard(): Promise<void> {
+    const id = await this.save();
+
+    if (id) {
+      this.router.navigateByUrl('/');
+    }
   }
 }
