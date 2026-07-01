@@ -89,7 +89,7 @@ export class CardFormComponent {
     const id = await this.cardService.save(card);
 
     if (id) {
-      const qrLink = `http://localhost:4200/verification/${id}`;
+      const qrLink = `${location.origin}/verification/${id}`;
 
       this.form.patchValue({
         qrData: qrLink
@@ -124,7 +124,7 @@ export class CardFormComponent {
     const id = await this.save();
 
     if (id) {
-      this.router.navigateByUrl('/');
+      this.router.navigateByUrl(`/verification/${id}`);
     }
   }
 }
