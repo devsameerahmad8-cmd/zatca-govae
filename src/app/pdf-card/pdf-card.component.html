@@ -7,7 +7,7 @@
 </div>
 
 
-<ng-container *ngIf="card$ | async as card">
+<ng-container *ngIf="card as card">
   <div class="pdf-page" dir="rtl">
 
     <!-- ===== Header: GCC emblem (left) + ZATCA logo (right) ===== -->
@@ -117,7 +117,7 @@
         <div>خلال 15 يوماً من تاريخه</div>
       </div>
       <div class="qr">
-        <img [src]="'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(qrData)" />
+        <img [src]="qrUrl()" />
       </div>
       <div class="copy-info">
         <div><span class="k">رقم النسخة:</span> {{ card.copyNumber }}</div>
