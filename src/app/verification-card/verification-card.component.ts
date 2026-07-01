@@ -1,9 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
+import { Subscription } from 'rxjs';
 
 import { Firestore, doc, getDoc } from '@angular/fire/firestore';
-import { CustomsCard } from '../card.service';
+import { CardService, CustomsCard } from '../card.service';
 
 @Component({
   selector: 'app-verification-card',
@@ -12,10 +13,12 @@ import { CustomsCard } from '../card.service';
   templateUrl: './verification-card.component.html',
   styleUrl: './verification-card.component.css'
 })
-export class VerificationCardComponent {
+export class VerificationCardComponent implements OnDestroy {
 
   private route = inject(ActivatedRoute);
   private firestore = inject(Firestore);
+  private cardService = inject(CardService);
+  private cardSub?: Subscription;
 
   card: CustomsCard | null = null;
 
@@ -26,7 +29,13 @@ export class VerificationCardComponent {
   async loadCard() {
     const id = this.route.snapshot.paramMap.get('id');
 
-    if (!id) return;
+    // No id in the URL — this is the generic landing page, not a
+    // scanned/shared verification link, so fall back to the local
+    // card-data.json / localStorage-backed card like the rest of the app.
+    if (!id) {
+      this.cardSub = this.cardService.card$.subscribe(card => (this.card = card));
+      return;
+    }
 
     const docRef = doc(this.firestore, 'cards', id);
     const snap = await getDoc(docRef);
@@ -37,5 +46,9 @@ export class VerificationCardComponent {
       this.card = null;
       console.error('Card not found in Firebase');
     }
+  }
+
+  ngOnDestroy(): void {
+    this.cardSub?.unsubscribe();
   }
 }

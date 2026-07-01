@@ -1,9 +1,10 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
+import { Subscription } from 'rxjs';
 
 import { Firestore, doc, getDoc } from '@angular/fire/firestore';
-import { CustomsCard } from '../card.service';
+import { CardService, CustomsCard } from '../card.service';
 
 @Component({
   selector: 'app-pdf-card',
@@ -16,24 +17,33 @@ export class PdfCardComponent implements OnInit, OnDestroy {
 
   private firestore = inject(Firestore);
   private route = inject(ActivatedRoute);
+  private cardService = inject(CardService);
+  private cardSub?: Subscription;
 
   card: CustomsCard | null = null;
   qrData: string = '';
 
   ngOnInit(): void {
     document.body.classList.add('pdf-mode');
-    this.loadCardFromFirebase();
+    this.loadCard();
   }
 
   ngOnDestroy(): void {
     document.body.classList.remove('pdf-mode');
+    this.cardSub?.unsubscribe();
   }
 
-  // 🔥 FETCH DATA FROM FIREBASE
-  async loadCardFromFirebase() {
+  async loadCard() {
     const id = this.route.snapshot.paramMap.get('id');
 
-    if (!id) return;
+    // No id in the URL — this is the generic print view, not a
+    // scanned/shared download link, so fall back to the local
+    // card-data.json / localStorage-backed card like the rest of the app.
+    if (!id) {
+      this.qrData = `${location.origin}/`;
+      this.cardSub = this.cardService.card$.subscribe(card => (this.card = card));
+      return;
+    }
 
     const docRef = doc(this.firestore, 'cards', id);
     const snap = await getDoc(docRef);
