@@ -83,7 +83,7 @@
 .title-right .card-title {
   font-size: 15px;
   font-weight: 500;
-  color: #3f7ca6;
+  color: #389cf4;
   margin: 0;
 }
 .meta { font-size: 13px; border-collapse: collapse; color: #6b6b6b; }
@@ -141,7 +141,7 @@
 .approval .muted { color: #8a8a8a; }
 .greeting { margin-top: 4px !important; }
 .request {
-  color: #3f7ca6;
+  color: #389cf4;
   font-weight: 500;
   text-align: center;
   letter-spacing: 2px;
@@ -151,7 +151,7 @@
 .rg { text-align: right; }
 .importer { font-weight: 600; color: #5f5f5f; }
 .role {
-  color: #3f7ca6;
+  color: #389cf4;
   font-weight: 500;
   text-align: center;
   letter-spacing: 3px;
@@ -180,7 +180,7 @@
 }
 .foot-note {
   flex: 1;
-  color: #3f7ca6;
+  color: #389cf4;
   font-weight: 500;
   text-align: right;
   line-height: 1.8;
