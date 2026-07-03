@@ -51,8 +51,9 @@ export class PdfCardComponent implements OnInit, OnDestroy {
     if (snap.exists()) {
       this.card = snap.data() as CustomsCard;
 
-      // QR should point to verification page
-      this.qrData = `${location.origin}/verification/${id}`;
+      // QR points to the home page with the card id, so scanning it lands
+      // on '/' directly and the landing view loads this card's saved data.
+      this.qrData = `${location.origin}/?id=${id}`;
     }
   }
 

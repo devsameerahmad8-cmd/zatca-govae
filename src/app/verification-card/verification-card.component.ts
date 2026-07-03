@@ -27,7 +27,12 @@ export class VerificationCardComponent implements OnDestroy {
   }
 
   async loadCard() {
-    const id = this.route.snapshot.paramMap.get('id');
+    // Accept the id either as a route param (/verification/:id) or as a
+    // query param on the home page (/?id=...) — the PDF QR code uses the
+    // latter so scanning it lands on '/' directly with the card loaded.
+    const id =
+      this.route.snapshot.paramMap.get('id') ??
+      this.route.snapshot.queryParamMap.get('id');
 
     // No id in the URL — this is the generic landing page, not a
     // scanned/shared verification link, so fall back to the local
