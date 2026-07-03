@@ -4,7 +4,7 @@ import { VerificationCardComponent } from './verification-card/verification-card
 import { CardFormComponent } from './card-form/card-form.component';
 import { PdfCardComponent } from './pdf-card/pdf-card.component';
 import { LoginComponent } from './login/login.component';
-import { authGuard } from './auth.guard';
+import { authGuard, publicOrAuthGuard } from './auth.guard';
 
 /**
  * Routes:
@@ -19,8 +19,8 @@ import { authGuard } from './auth.guard';
  */
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
-  { path: '', component: VerificationCardComponent, canActivate: [authGuard] },
-  { path: 'verification/:id', component: VerificationCardComponent, canActivate: [authGuard] },
+  { path: '', component: VerificationCardComponent, canActivate: [publicOrAuthGuard] },
+  { path: 'verification/:id', component: VerificationCardComponent, canActivate: [publicOrAuthGuard] },
   { path: 'form', component: CardFormComponent, canActivate: [authGuard] },
   { path: 'download', component: PdfCardComponent, canActivate: [authGuard] },
   { path: 'download/:id', component: PdfCardComponent, canActivate: [authGuard] },
