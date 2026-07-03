@@ -40,7 +40,10 @@ export class PdfCardComponent implements OnInit, OnDestroy {
     // scanned/shared download link, so fall back to the local
     // card-data.json / localStorage-backed card like the rest of the app.
     if (!id) {
-      this.qrData = `${location.origin}/`;
+      // QR carries the 'local' sentinel id so scanning it lands publicly on
+      // '/?id=local' (the guard allows any id) and the landing view loads the
+      // same local card instead of being bounced to /login.
+      this.qrData = `${location.origin}/?id=local`;
       this.cardSub = this.cardService.card$.subscribe(card => (this.card = card));
       return;
     }

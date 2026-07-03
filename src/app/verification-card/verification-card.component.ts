@@ -34,10 +34,10 @@ export class VerificationCardComponent implements OnDestroy {
       this.route.snapshot.paramMap.get('id') ??
       this.route.snapshot.queryParamMap.get('id');
 
-    // No id in the URL — this is the generic landing page, not a
-    // scanned/shared verification link, so fall back to the local
+    // No id, or the 'local' sentinel used by the generic PDF QR — this is not
+    // a Firestore-backed verification link, so fall back to the local
     // card-data.json / localStorage-backed card like the rest of the app.
-    if (!id) {
+    if (!id || id === 'local') {
       this.cardSub = this.cardService.card$.subscribe(card => (this.card = card));
       return;
     }
