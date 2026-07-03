@@ -3,9 +3,12 @@ import { Routes } from '@angular/router';
 import { VerificationCardComponent } from './verification-card/verification-card.component';
 import { CardFormComponent } from './card-form/card-form.component';
 import { PdfCardComponent } from './pdf-card/pdf-card.component';
+import { LoginComponent } from './login/login.component';
+import { authGuard } from './auth.guard';
 
 /**
  * Routes:
+ *   'login'             - front-end-only login (default landing until authenticated)
  *   ''                  - public verification landing (no card loaded until scanned)
  *   'verification/:id'  - public verification view for one saved Firestore card
  *   'form'               - hidden admin form (no UI links anywhere; reachable only by URL)
@@ -15,10 +18,11 @@ import { PdfCardComponent } from './pdf-card/pdf-card.component';
  * to the 'form' route — but right now the obscurity *is* the access control.
  */
 export const routes: Routes = [
-  { path: '', component: VerificationCardComponent },
-  { path: 'verification/:id', component: VerificationCardComponent },
-  { path: 'form', component: CardFormComponent },
-  { path: 'download', component: PdfCardComponent },
-  { path: 'download/:id', component: PdfCardComponent },
+  { path: 'login', component: LoginComponent },
+  { path: '', component: VerificationCardComponent, canActivate: [authGuard] },
+  { path: 'verification/:id', component: VerificationCardComponent, canActivate: [authGuard] },
+  { path: 'form', component: CardFormComponent, canActivate: [authGuard] },
+  { path: 'download', component: PdfCardComponent, canActivate: [authGuard] },
+  { path: 'download/:id', component: PdfCardComponent, canActivate: [authGuard] },
   { path: '**', redirectTo: '' }
 ];

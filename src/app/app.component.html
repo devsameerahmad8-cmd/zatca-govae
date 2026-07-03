@@ -1,19 +1,28 @@
 <!-- Mirrors original DOM order: header (sticky wrapper) wraps top-header + nav,
      then body-wrapper splits into sidebar (col-lg-2) + main (col-lg-10),
      then footer. Routed view ('' = verification, 'form' = hidden editor)
-     renders in the main column via <router-outlet>. -->
-<div class="header sticky">
-  <app-top-header></app-top-header>
-  <app-header></app-header>
-</div>
-
-<div class="d-flex position-relative body-wrapper">
-  <div id="divSideMenuContainer" class="col-lg-2">
-    <app-sidebar></app-sidebar>
+     renders in the main column via <router-outlet>.
+     The app chrome (header/sidebar/footer) is hidden on the full-screen
+     login page via showChrome$. -->
+<ng-container *ngIf="showChrome$ | async; else bare">
+  <div class="header sticky">
+    <app-top-header></app-top-header>
+    <app-header></app-header>
   </div>
-  <div class="col-lg-10 dga-main-container">
-    <router-outlet></router-outlet>
-  </div>
-</div>
 
-<app-footer></app-footer>
+  <div class="d-flex position-relative body-wrapper">
+    <div id="divSideMenuContainer" class="col-lg-2">
+      <app-sidebar></app-sidebar>
+    </div>
+    <div class="col-lg-10 dga-main-container">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+
+  <app-footer></app-footer>
+</ng-container>
+
+<!-- Login (and any other chrome-less route) renders on its own. -->
+<ng-template #bare>
+  <router-outlet></router-outlet>
+</ng-template>
