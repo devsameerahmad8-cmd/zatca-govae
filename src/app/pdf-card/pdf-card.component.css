@@ -106,11 +106,13 @@
   vertical-align: middle;
   text-align: right;
 }
-/* center divider (RTL: start edge of the left column faces the right column) */
-.data-table td.col-left { border-inline-start: 1px solid #d6d2c8; }
+/* center divider (RTL: start edge of the left column faces the right column).
+ * The data rows run without it — only the fees/legal row is split by a line,
+ * as on the issued card. */
+.data-table .fees-row td.col-left { border-inline-start: 2px solid #d6d2c8; }
 /* horizontal separators: under the head row and above the fees row */
-.data-table .row-head td { border-bottom: 1px solid #d6d2c8; }
-.data-table .fees-row td { border-top: 1px solid #d6d2c8; vertical-align: top; }
+.data-table .row-head td { border-bottom: 2px solid #d6d2c8; }
+.data-table .fees-row td { border-top: 2px solid #d6d2c8; vertical-align: top; }
 
 .data-table .k { color: #5f5f5f; font-weight: 600; }
 .data-table .v { color: #7c7c7c; font-weight: 400; }
@@ -190,7 +192,7 @@
   text-align: center;
   padding: 0 16px;
 }
-.qr img { width: 132px; height: 132px; }
+.qr img { width: 100px; height: 100px; }
 .copy-info {
   flex: 1;
   text-align: left;
@@ -226,4 +228,11 @@
   .sign-row { margin-top: 12px; }
   .sign-right > div { margin-bottom: 6px; }
   .doc-footer { margin-top: 16px; }
+  span{
+  padding-right: 3px
+}
+}
+
+span{
+  padding-right: 3px
 }
