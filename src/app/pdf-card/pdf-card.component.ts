@@ -6,6 +6,8 @@ import { Subscription } from 'rxjs';
 import { Firestore, doc, getDoc } from '@angular/fire/firestore';
 import { CardService, CustomsCard } from '../card.service';
 
+import QRCodeStyling from 'qr-code-styling';
+
 @Component({
   selector: 'app-pdf-card',
   standalone: true,
@@ -22,7 +24,7 @@ export class PdfCardComponent implements OnInit, OnDestroy {
 
   card: CustomsCard | null = null;
   qrData: string = '';
-
+  qrCode!: QRCodeStyling;
   ngOnInit(): void {
     document.body.classList.add('pdf-mode');
     this.loadCard();
@@ -44,7 +46,14 @@ export class PdfCardComponent implements OnInit, OnDestroy {
       // '/?id=local' (the guard allows any id) and the landing view loads the
       // same local card instead of being bounced to /login.
       this.qrData = `${location.origin}/?id=local`;
-      this.cardSub = this.cardService.card$.subscribe(card => (this.card = card));
+
+this.cardSub = this.cardService.card$.subscribe(card => {
+  this.card = card;
+
+  setTimeout(() => {
+    this.createQRCode();
+  });
+});
       return;
     }
 
@@ -64,8 +73,66 @@ export class PdfCardComponent implements OnInit, OnDestroy {
     window.print();
   }
 
-  // fallback (not used now but safe)
-  qrUrl(): string {
-    return `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(this.qrData)}`;
+  createQRCode() {
+  const container = document.getElementById('pdfQrCode');
+
+  if (!container) {
+    return;
   }
+
+  container.innerHTML = '';
+
+  this.qrCode = new QRCodeStyling({
+    type: 'canvas',
+    shape: 'square',
+
+    width: 132,
+    height: 132,
+
+    data: this.qrData,   // <-- use your dynamic data
+
+    margin: 0,
+
+    qrOptions: {
+      typeNumber: 14,
+      mode: 'Byte',
+      errorCorrectionLevel: 'H'
+    },
+
+    imageOptions: {
+      saveAsBlob: true,
+      hideBackgroundDots: true,
+      imageSize: 0.4,
+      margin: 0
+    },
+
+    dotsOptions: {
+      type: 'square',
+      color: '#2c1d62',
+      roundSize: true
+    },
+
+    cornersSquareOptions: {
+      type: 'square',
+      color: '#2c1d62'
+    },
+
+    cornersDotOptions: {
+      type: 'square',
+      color: '#2a1b5f'
+    },
+
+    backgroundOptions: {
+      color: '#ffffff',
+      round: 0
+    }
+  });
+
+  this.qrCode.append(container);
+}
+
+  // // fallback (not used now but safe)
+  // qrUrl(): string {
+  //   return `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(this.qrData)}`;
+  // }
 }
