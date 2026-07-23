@@ -17,7 +17,10 @@
   gap: 10px;
   justify-content: flex-end;
 }
-.pdf-toolbar .btn { cursor: pointer; }
+
+.pdf-toolbar .btn {
+  cursor: pointer;
+}
 
 /* ---- Document page ---- */
 .pdf-page {
@@ -38,8 +41,12 @@
   justify-content: space-between;
   padding-bottom: 8px;
 }
+
 /* RTL row: force GCC emblem to the left edge, ZATCA logo to the right edge. */
-.gcc-emblem { flex: 0 0 auto; order: 2; }
+.gcc-emblem {
+  flex: 0 0 auto;
+  order: 2;
+}
 
 /* ZATCA bilingual logo (text + teal shield mark), RTL: mark sits on the right. */
 .zatca-logo {
@@ -49,8 +56,17 @@
   gap: 18px;
   order: 1;
 }
-.zl-mark { flex: 0 0 auto; order: 1; }
-.zl-text { text-align: right; order: 2; }
+
+.zl-mark {
+  flex: 0 0 auto;
+  order: 1;
+}
+
+.zl-text {
+  text-align: right;
+  order: 2;
+}
+
 .zl-ar {
   font-size: 30px;
   font-weight: 700;
@@ -58,6 +74,7 @@
   line-height: 1.2;
   white-space: nowrap;
 }
+
 .zl-en {
   font-size: 16.5px;
   font-weight: 600;
@@ -73,48 +90,90 @@
   align-items: flex-start;
   margin: 40px 0 26px;
 }
-.title-right { text-align: right; }
+
+.title-right {
+  text-align: right;
+}
+
 .title-right .port {
   font-size: 16px;
   font-weight: 600;
   color: #6b6b6b;
   margin: 0 0 10px;
 }
+
 .title-right .card-title {
   font-size: 15px;
   font-weight: 500;
   color: #389cf4;
   margin: 0;
 }
-.meta { font-size: 13px; border-collapse: collapse; color: #6b6b6b; }
-.meta td { padding: 2px 4px; white-space: nowrap; vertical-align: top; }
-.meta .sep { padding: 2px 8px; }
-.meta .val { color: #6b6b6b; }
+
+.meta {
+  font-size: 13px;
+  border-collapse: collapse;
+  color: #6b6b6b;
+}
+
+.meta td {
+  padding: 2px 4px;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.meta .sep {
+  padding: 2px 8px;
+}
+
+.meta .val {
+  color: #6b6b6b;
+}
 
 /* ---- Data box ---- */
 .data-box {
   border: 1px solid #c9c4ba;
 }
+
 .data-table {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
 }
+
 .data-table td {
   width: 50%;
   padding: 11px 18px;
   vertical-align: middle;
   text-align: right;
 }
+
 /* center divider (RTL: start edge of the left column faces the right column).
  * The data rows run without it — only the fees/legal row is split by a line,
  * as on the issued card. */
-.data-table .fees-row td.col-left { border-inline-start: 2px solid #d6d2c8; }
-/* horizontal separator: above the fees row */
-.data-table .fees-row td { border-top: 2px solid #d6d2c8; vertical-align: top; }
+.data-table .fees-row td.col-left {
+  border-inline-start: 2px solid #d6d2c8;
+}
 
-.data-table .k { color: #5f5f5f; font-weight: 600; }
-.data-table .v { color: #7c7c7c; font-weight: 400; }
+/* horizontal separators: under the head row and above the fees row */
+.data-table .row-head td {
+  border-bottom: 2px solid #d6d2c8;
+}
+
+.data-table .fees-row td {
+  border-top: 2px solid #d6d2c8;
+  vertical-align: top;
+}
+
+.data-table .k {
+  color: #5f5f5f;
+  font-weight: 600;
+}
+
+.data-table .v {
+  color: #7c7c7c;
+  font-weight: 400;
+}
+
 .data-table .split {
   display: flex;
   justify-content: space-between;
@@ -122,7 +181,11 @@
 }
 
 /* Fees / legal row */
-.fees .fees-text { color: #7c7c7c; margin-top: 6px; }
+.fees .fees-text {
+  color: #7c7c7c;
+  margin-top: 6px;
+}
+
 .legal {
   color: #6f6f6f;
   font-size: 13px;
@@ -131,16 +194,32 @@
 }
 
 /* ---- Approval block ---- */
-.approval { margin-top: 30px; }
-.approval p { margin: 6px 0; }
+.approval {
+  margin-top: 30px;
+}
+
+.approval p {
+  margin: 6px 0;
+}
+
 .addressee {
   display: flex;
   justify-content: space-between;
   color: #5f5f5f;
 }
-.addressee .muted { color: #8a8a8a; }
-.approval .muted { color: #8a8a8a; }
-.greeting { margin-top: 4px !important; }
+
+.addressee .muted {
+  color: #8a8a8a;
+}
+
+.approval .muted {
+  color: #8a8a8a;
+}
+
+.greeting {
+  margin-top: 4px !important;
+}
+
 .request {
   color: #389cf4;
   font-weight: 500;
@@ -149,8 +228,16 @@
   margin: 18px 0 !important;
   font-size: 15px;
 }
-.rg { text-align: right; }
-.importer { font-weight: 600; color: #5f5f5f; }
+
+.rg {
+  text-align: right;
+}
+
+.importer {
+  font-weight: 600;
+  color: #5f5f5f;
+}
+
 .role {
   color: #389cf4;
   font-weight: 500;
@@ -165,7 +252,11 @@
   align-items: flex-start;
   margin-top: 18px;
 }
-.sign-right > div { margin-bottom: 10px; }
+
+.sign-right>div {
+  margin-bottom: 10px;
+}
+
 .sign-row .ul {
   display: inline-block;
   min-width: 90px;
@@ -179,6 +270,7 @@
   align-items: center;
   margin-top: 30px;
 }
+
 .foot-note {
   flex: 1;
   color: #389cf4;
@@ -186,12 +278,18 @@
   text-align: right;
   line-height: 1.8;
 }
+
 .qr {
   flex: 0 0 auto;
   text-align: center;
   padding: 0 16px;
 }
-.qr img { width: 100px; height: 100px; }
+
+#pdfQrCode {
+  width: 132px;
+  height: 132px;
+}
+
 .copy-info {
   flex: 1;
   text-align: left;
@@ -199,7 +297,10 @@
   color: #6b6b6b;
   line-height: 2;
 }
-.copy-info .k { color: #6b6b6b; }
+
+.copy-info .k {
+  color: #6b6b6b;
+}
 
 /* ---- Print ---- */
 @media print {
@@ -208,30 +309,69 @@
     padding: 0;
     min-height: auto;
   }
-  .pdf-toolbar { display: none !important; }
+
+  .pdf-toolbar {
+    display: none !important;
+  }
+
   .pdf-page {
     width: auto;
     margin: 0;
     /* internal page whitespace (since @page margin is 0 to kill browser chrome) */
     padding: 9mm 12mm;
   }
+
   /* tighten vertical rhythm so the whole card fits one A4 page */
-  .pdf-page { line-height: 1.5; font-size: 13px; }
-  .doc-header { padding-bottom: 2px; }
-  .title-row { margin: 18px 0 12px; }
-  .data-table td { padding: 6px 16px; }
-  .approval { margin-top: 16px; }
-  .approval p { margin: 3px 0; }
-  .request { margin: 12px 0 !important; }
-  .role { margin: 12px 0 !important; }
-  .sign-row { margin-top: 12px; }
-  .sign-right > div { margin-bottom: 6px; }
-  .doc-footer { margin-top: 16px; }
-  span{
-  padding-right: 3px
-}
+  .pdf-page {
+    line-height: 1.5;
+    font-size: 13px;
+  }
+
+  .doc-header {
+    padding-bottom: 2px;
+  }
+
+  .title-row {
+    margin: 18px 0 12px;
+  }
+
+  .data-table td {
+    padding: 6px 16px;
+  }
+
+  .approval {
+    margin-top: 16px;
+  }
+
+  .approval p {
+    margin: 3px 0;
+  }
+
+  .request {
+    margin: 12px 0 !important;
+  }
+
+  .role {
+    margin: 12px 0 !important;
+  }
+
+  .sign-row {
+    margin-top: 12px;
+  }
+
+  .sign-right>div {
+    margin-bottom: 6px;
+  }
+
+  .doc-footer {
+    margin-top: 16px;
+  }
+
+  span {
+    padding-right: 3px
+  }
 }
 
-span{
+span {
   padding-right: 3px
 }

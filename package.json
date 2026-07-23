@@ -21,6 +21,7 @@
     "@angular/router": "^17.3.0",
     "angularx-qrcode": "^17.0.1",
     "firebase": "^10.14.1",
+    "qr-code-styling": "^1.9.2",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.14.3"
