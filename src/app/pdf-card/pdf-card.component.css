@@ -110,8 +110,7 @@
  * The data rows run without it — only the fees/legal row is split by a line,
  * as on the issued card. */
 .data-table .fees-row td.col-left { border-inline-start: 2px solid #d6d2c8; }
-/* horizontal separators: under the head row and above the fees row */
-.data-table .row-head td { border-bottom: 2px solid #d6d2c8; }
+/* horizontal separator: above the fees row */
 .data-table .fees-row td { border-top: 2px solid #d6d2c8; vertical-align: top; }
 
 .data-table .k { color: #5f5f5f; font-weight: 600; }
