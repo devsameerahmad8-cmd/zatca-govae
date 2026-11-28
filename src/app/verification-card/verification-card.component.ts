@@ -5,6 +5,7 @@ import { Subscription } from 'rxjs';
 
 import { Firestore, doc, getDoc } from '@angular/fire/firestore';
 import { CardService, CustomsCard } from '../card.service';
+import { cardFromToken } from '../card-link';
 
 @Component({
   selector: 'app-verification-card',
@@ -34,23 +35,26 @@ export class VerificationCardComponent implements OnDestroy {
       this.route.snapshot.paramMap.get('id') ??
       this.route.snapshot.queryParamMap.get('id');
 
-    // No id, or the 'local' sentinel used by the generic PDF QR — this is not
-    // a Firestore-backed verification link, so fall back to the local
-    // card-data.json / localStorage-backed card like the rest of the app.
-    if (!id || id === 'local') {
-      this.cardSub = this.cardService.card$.subscribe(card => (this.card = card));
+    // A scanned key opens this same home page. Use that card only —
+    // never the card currently saved in this browser.
+    if (id && id !== 'local' && id !== 'form') {
+      const saved = cardFromToken(id);
+      if (saved) {
+        this.card = saved;
+        return;
+      }
+
+      try {
+        const snap = await getDoc(doc(this.firestore, 'cards', id));
+        this.card = snap.exists() ? (snap.data() as CustomsCard) : null;
+      } catch (error) {
+        console.error(' Firebase load error:', error);
+        this.card = null;
+      }
       return;
     }
 
-    const docRef = doc(this.firestore, 'cards', id);
-    const snap = await getDoc(docRef);
-
-    if (snap.exists()) {
-      this.card = snap.data() as CustomsCard;
-    } else {
-      this.card = null;
-      console.error('Card not found in Firebase');
-    }
+    this.cardSub = this.cardService.card$.subscribe(card => (this.card = card));
   }
 
   ngOnDestroy(): void {

@@ -1,10 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { take } from 'rxjs/operators';
 
 import { CardService, CustomsCard } from '../card.service';
+import { cardScanLink } from '../card-link';
 
 interface FieldDef {
   name: keyof CustomsCard;
@@ -19,7 +20,7 @@ interface FieldDef {
   templateUrl: './card-form.component.html',
   styleUrl: './card-form.component.css'
 })
-export class CardFormComponent {
+export class CardFormComponent implements OnDestroy {
   private fb = inject(FormBuilder);
   private cardService = inject(CardService);
   private router = inject(Router);
@@ -56,7 +57,8 @@ export class CardFormComponent {
   ];
 
   form = this.buildForm();
-  saved = false;
+  toast: { message: string; kind: 'success' | 'error' } | null = null;
+  private toastTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
     this.cardService.card$.pipe(take(2)).subscribe(card => {
@@ -78,32 +80,60 @@ export class CardFormComponent {
     return this.form.getRawValue() as unknown as CustomsCard;
   }
 
+  ngOnDestroy(): void {
+    this.clearToastTimer();
+  }
+
+  dismissToast(): void {
+    this.toast = null;
+    this.clearToastTimer();
+  }
+
+  private showToast(message: string, kind: 'success' | 'error'): void {
+    this.toast = { message, kind };
+    this.clearToastTimer();
+    this.toastTimer = setTimeout(() => {
+      this.toast = null;
+      this.toastTimer = null;
+    }, 4000);
+  }
+
+  private clearToastTimer(): void {
+    if (this.toastTimer) {
+      clearTimeout(this.toastTimer);
+      this.toastTimer = null;
+    }
+  }
+
   async save(): Promise<string | null> {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
+      this.showToast('يرجى تعبئة الحقول المطلوبة قبل الحفظ.', 'error');
       return null;
     }
 
+    const updating = this.cardService.hasLocalCopy();
     const card = this.currentCard();
+    const link = await cardScanLink(card);
+    card.qrData = link;
+    this.form.patchValue({ qrData: link });
 
-    const id = await this.cardService.save(card);
-
-    if (id) {
-      const qrLink = `${location.origin}/verification/${id}`;
-
-      this.form.patchValue({
-        qrData: qrLink
-      });
-
-      this.saved = true;
-      setTimeout(() => (this.saved = false), 2500);
-
-      console.log('Saved + QR:', qrLink);
-
-      return id;
+    try {
+      this.cardService.persist(card);
+    } catch {
+      this.showToast('تعذر حفظ البيانات. حاول مرة أخرى.', 'error');
+      return null;
     }
 
-    return null;
+    this.showToast(
+      updating ? 'تم تحديث البيانات بنجاح.' : 'تمت إضافة البيانات بنجاح.',
+      'success'
+    );
+
+    const key = new URL(link).searchParams.get('id');
+    const id = await this.cardService.publish(card, key);
+    console.log('Saved link:', link);
+    return id;
   }
 
   download(): void {

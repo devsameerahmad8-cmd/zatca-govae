@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
-import { Firestore, collection, addDoc } from '@angular/fire/firestore';
+import { Firestore, collection, addDoc, doc, setDoc } from '@angular/fire/firestore';
 
 export interface CustomsCard {
   port: string;
@@ -73,25 +73,35 @@ export class CardService {
   // =========================
   // SAVE (LOCAL + FIREBASE)
   // =========================
-  async save(card: CustomsCard): Promise<string | null> {
-    // Local backup
+  /** True after the form has been saved at least once in this browser. */
+  hasLocalCopy(): boolean {
+    return localStorage.getItem(STORAGE_KEY) !== null;
+  }
+
+  /** Write the card to this browser immediately, before any cloud request. */
+  persist(card: CustomsCard): void {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(card));
     this.cardSubject.next(card);
+  }
 
+  async publish(card: CustomsCard, id?: string | null): Promise<string | null> {
     try {
-      // Firebase 
-      const docRef = await addDoc(
-        collection(this.firestore, 'cards'),
-        card
-      );
+      if (id) {
+        await setDoc(doc(this.firestore, 'cards', id), card);
+        return id;
+      }
 
-      console.log(' Firebase Document ID:', docRef.id);
-
-      return docRef.id; 
+      const docRef = await addDoc(collection(this.firestore, 'cards'), card);
+      return docRef.id;
     } catch (error) {
       console.error(' Firebase save error:', error);
       return null;
     }
+  }
+
+  async save(card: CustomsCard): Promise<string | null> {
+    this.persist(card);
+    return this.publish(card);
   }
 
   // =========================

@@ -9,7 +9,7 @@ import { authGuard, publicOrAuthGuard } from './auth.guard';
 /**
  * Routes:
  *   'login'             - front-end-only login (default landing until authenticated)
- *   ''                  - public verification landing (no card loaded until scanned)
+ *   ''                  - verification page; public when ?id= is the 272-character card key
  *   'verification/:id'  - public verification view for one saved Firestore card
  *   'form'               - hidden admin form (no UI links anywhere; reachable only by URL)
  *   'download'           - print-ready PDF replica (no card loaded until an id is given)
@@ -21,6 +21,7 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: '', component: VerificationCardComponent, canActivate: [publicOrAuthGuard] },
   { path: 'verification/:id', component: VerificationCardComponent, canActivate: [publicOrAuthGuard] },
+  { path: 'v/:id', component: VerificationCardComponent, canActivate: [publicOrAuthGuard] },
   { path: 'form', component: CardFormComponent, canActivate: [authGuard] },
   { path: 'download', component: PdfCardComponent, canActivate: [authGuard] },
   { path: 'download/:id', component: PdfCardComponent, canActivate: [authGuard] },

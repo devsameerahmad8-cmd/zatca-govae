@@ -12,7 +12,22 @@
         </p>
       </header>
 
-      <div *ngIf="saved" class="alert alert-success">تم الحفظ في المتصفح.</div>
+      <div
+        *ngIf="toast"
+        class="form-toast"
+        [class.success]="toast.kind === 'success'"
+        [class.error]="toast.kind === 'error'"
+        role="status"
+        aria-live="polite">
+        <i
+          class="bi toast-icon"
+          [class.bi-check-circle-fill]="toast.kind === 'success'"
+          [class.bi-exclamation-circle-fill]="toast.kind === 'error'"></i>
+        <span class="toast-text">{{ toast.message }}</span>
+        <button type="button" class="toast-close" (click)="dismissToast()" aria-label="إغلاق">
+          ×
+        </button>
+      </div>
 
       <form [formGroup]="form" (ngSubmit)="save()" novalidate>
         <div class="form-grid">

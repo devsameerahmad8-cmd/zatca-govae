@@ -5,6 +5,7 @@ import { Subscription } from 'rxjs';
 
 import { Firestore, doc, getDoc } from '@angular/fire/firestore';
 import { CardService, CustomsCard } from '../card.service';
+import { cardScanLink } from '../card-link';
 
 import QRCodeStyling from 'qr-code-styling';
 
@@ -42,31 +43,35 @@ export class PdfCardComponent implements OnInit, OnDestroy {
     // scanned/shared download link, so fall back to the local
     // card-data.json / localStorage-backed card like the rest of the app.
     if (!id) {
-      // QR carries the 'local' sentinel id so scanning it lands publicly on
-      // '/?id=local' (the guard allows any id) and the landing view loads the
-      // same local card instead of being bounced to /login.
-      this.qrData = `${location.origin}/?id=local`;
-
-this.cardSub = this.cardService.card$.subscribe(card => {
-  this.card = card;
-
-  setTimeout(() => {
-    this.createQRCode();
-  });
-});
+      this.cardSub = this.cardService.card$.subscribe(card => this.showCard(card));
       return;
     }
 
-    const docRef = doc(this.firestore, 'cards', id);
-    const snap = await getDoc(docRef);
-
-    if (snap.exists()) {
-      this.card = snap.data() as CustomsCard;
-
-      // QR points to the home page with the card id, so scanning it lands
-      // on '/' directly and the landing view loads this card's saved data.
-      this.qrData = `${location.origin}/?id=${id}`;
+    try {
+      const docRef = doc(this.firestore, 'cards', id);
+      const snap = await getDoc(docRef);
+      if (snap.exists()) {
+        this.showCard(snap.data() as CustomsCard);
+        return;
+      }
+    } catch (error) {
+      console.error(' Firebase load error:', error);
     }
+
+    this.cardSub = this.cardService.card$.subscribe(card => this.showCard(card));
+  }
+
+  /** Draw the card, and point the QR at this card's public home-page link. */
+  private async showCard(card: CustomsCard | null): Promise<void> {
+    this.card = card;
+    if (!card) {
+      return;
+    }
+
+    this.qrData = await cardScanLink(card);
+    const key = new URL(this.qrData).searchParams.get('id');
+    void this.cardService.publish({ ...card, qrData: this.qrData }, key);
+    setTimeout(() => this.createQRCode());
   }
 
   print(): void {
@@ -96,7 +101,7 @@ this.cardSub = this.cardService.card$.subscribe(card => {
     qrOptions: {
       typeNumber: 14,
       mode: 'Byte',
-      errorCorrectionLevel: 'H'
+      errorCorrectionLevel: 'M'
     },
 
     imageOptions: {
