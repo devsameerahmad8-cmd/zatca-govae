@@ -1,5 +1,10 @@
 <div class="login-wrapper">
   <form class="login-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="login-demo-notice" role="note">
+      <strong>Demo / Test site — NOT the official ZATCA website. Do not enter a real password.</strong>
+      <span>موقع تجريبي — ليس الموقع الرسمي لهيئة الزكاة والضريبة والجمارك. لا تدخل كلمة مرور حقيقية.</span>
+    </div>
+
     <img class="login-logo" src="assets/images/ZATCA-logo.svg" alt="ZATCA" />
 
     <h1 class="login-title">تسجيل الدخول</h1>
