@@ -43,7 +43,12 @@ const CARD_FIELDS: (keyof CustomsCard)[] = [
  */
 export async function cardScanLink(card: CustomsCard): Promise<string> {
   const token = await uniqueToken(card);
-  const link = `${location.origin}/?id=${token}`;
+  // Use the app's <base href> so the link works wherever the app is hosted:
+  // "/eservices/" on GitHub Pages, "/" on Vercel/Netlify at the root.
+  // Previously this used location.origin + "/?id=" only, which 404s on Pages.
+  const base = document.querySelector('base')?.getAttribute('href') || '/';
+  const basePath = base.endsWith('/') ? base : `${base}/`;
+  const link = `${location.origin}${basePath}?id=${token}`;
   const stored: CustomsCard = { ...card, qrData: link };
   const registry = readRegistry();
   registry[token] = stored;
