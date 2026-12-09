@@ -75,12 +75,15 @@ export class VerificationCardComponent implements OnDestroy {
   }
 
   /**
-   * The "To-do list" button navigates here with fragment 'todo-list'.
-   * Once the card (and the staff-only list below it) has rendered, scroll
-   * straight to the list so Sameer sees it immediately.
+   * The "To-do list" button navigates here with fragment 'todo-list', and
+   * the Saved entries "Edit" button with fragment 'edit-entry'. Once the
+   * card (and the staff-only list below it) has rendered, scroll straight
+   * to the list so Sameer sees it immediately. This only moves the staff
+   * view — the verification result itself is untouched.
    */
   private scrollToTodoIfRequested(): void {
-    if (this.route.snapshot.fragment !== 'todo-list') return;
+    const fragment = this.route.snapshot.fragment;
+    if (fragment !== 'todo-list' && fragment !== 'read-entry' && fragment !== 'edit-entry') return;
     setTimeout(() => {
       document.getElementById('todo-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 200);

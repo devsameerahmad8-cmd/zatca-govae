@@ -127,6 +127,7 @@
       <app-entry-todo-list
         *ngIf="isLoggedIn && card"
         [cardId]="cardId"
+        [card]="card"
         [cardTitle]="card.cardTitle || card.ownerName || ''">
       </app-entry-todo-list>
     </div>

@@ -37,6 +37,7 @@
             <td>{{ entry.savedAt | date: 'medium' }}</td>
             <td class="saved-actions">
               <a class="btn btn-outline-success btn-sm" [routerLink]="['/verification', entry.token]">View saved entry</a>
+              <a class="btn btn-outline-success btn-sm" [routerLink]="['/verification', entry.token]" fragment="edit-entry">Edit</a>
               <a class="btn btn-outline-secondary btn-sm" [routerLink]="['/verification', entry.token]" fragment="todo-list">To-do list</a>
             </td>
           </tr>

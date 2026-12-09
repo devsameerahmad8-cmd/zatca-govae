@@ -55,6 +55,31 @@ function recordSavedEntry(card: CustomsCard, token: string): void {
   }
 }
 
+/**
+ * After staff edit the device-only copy of an entry (to-do list, Edit
+ * data), refresh that row's shown fields in the Saved entries list so the
+ * list matches the edited copy. This browser only — it changes no saved
+ * record, no QR link and no public verification result.
+ */
+export function refreshSavedEntryMeta(token: string, card: CustomsCard): void {
+  try {
+    const entries = listSavedEntries().map(e =>
+      e.token === token
+        ? {
+            ...e,
+            cardTitle: card.cardTitle || '',
+            cardNumber: card.cardNumber || '',
+            date: card.date || '',
+            vehicleType: card.vehicleType || ''
+          }
+        : e
+    );
+    localStorage.setItem(SAVED_ENTRIES_KEY, JSON.stringify(entries));
+  } catch {
+    // Index write failed — the entry itself is unaffected.
+  }
+}
+
 /** Fields that identify a card. `qrData` is the link itself, so it is not part of the id. */
 const CARD_FIELDS: (keyof CustomsCard)[] = [
   'cardTitle',

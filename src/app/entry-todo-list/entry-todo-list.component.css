@@ -180,3 +180,91 @@
   font-size: 0.85rem;
   color: #5a6b5e;
 }
+
+/* Staff Read / Edit data — saved entry data, this device only. */
+.todo-data {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #cfe0d2;
+}
+
+.todo-data h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: #003d20;
+}
+
+.todo-data-note {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: #5a6b5e;
+}
+
+.todo-data-saved {
+  margin: 10px 0 0;
+  font-weight: 700;
+  color: #00602c;
+}
+
+.todo-data-table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.todo-data-table th,
+.todo-data-table td {
+  padding: 7px 10px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #e2eee4;
+}
+
+.todo-data-table th {
+  width: 38%;
+  font-weight: 700;
+  color: #003d20;
+}
+
+.todo-data-table td {
+  color: #222;
+  overflow-wrap: anywhere;
+}
+
+.todo-data-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.todo-data-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+  margin-top: 8px;
+}
+
+.todo-field label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #003d20;
+}
+
+.todo-field .todo-edit-input {
+  width: 100%;
+}
+
+.todo-field textarea.todo-edit-input {
+  resize: vertical;
+}
+
+@media (max-width: 640px) {
+  .todo-data-form {
+    grid-template-columns: 1fr;
+  }
+}

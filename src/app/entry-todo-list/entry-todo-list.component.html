@@ -4,10 +4,15 @@
     <div class="todo-head-actions">
       <p class="todo-progress">{{ doneCount }} of {{ steps.length }} done</p>
       <button
-        *ngIf="!editing"
+        *ngIf="!editing && !reading && !editingData"
         type="button"
         class="btn btn-outline-success btn-sm"
-        (click)="startEditing()">Edit</button>
+        (click)="startDataEdit()">Edit data</button>
+      <button
+        *ngIf="!editing && !reading && !editingData"
+        type="button"
+        class="btn btn-outline-success btn-sm"
+        (click)="startEditing()">Edit steps</button>
     </div>
   </header>
 
@@ -15,8 +20,66 @@
     <div class="todo-bar-fill" [style.width.%]="(doneCount / steps.length) * 100"></div>
   </div>
 
+  <!-- Read view: the saved entry's data, in English. Staff only. -->
+  <div *ngIf="reading && readCard as view" class="todo-data" dir="ltr">
+    <h3>Saved entry data</h3>
+    <p class="todo-data-note" *ngIf="hasLocalEdits">You edited this copy on this device. The saved entry itself was not changed.</p>
+    <p class="todo-data-note" *ngIf="!hasLocalEdits">This is the data saved for this entry.</p>
+    <table class="todo-data-table">
+      <tbody>
+        <tr *ngFor="let field of dataFields">
+          <th scope="row">{{ field.label }}</th>
+          <td>{{ view[field.name] || '—' }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="todo-data-note">This copy is saved on this device only. Editing it does not change the public verification result or the QR code.</p>
+    <p class="todo-data-saved" *ngIf="dataNote">{{ dataNote }}</p>
+    <div class="todo-data-actions">
+      <button type="button" class="btn btn-success btn-sm" (click)="startDataEdit()">Edit data</button>
+      <button
+        *ngIf="hasLocalEdits"
+        type="button"
+        class="btn btn-outline-secondary btn-sm"
+        (click)="discardLocalEdits()">Discard my edits</button>
+      <span class="todo-edit-spacer"></span>
+      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="closeRead()">Close</button>
+    </div>
+  </div>
+
+  <!-- Edit data form: change the saved entry's data, this device only. -->
+  <div *ngIf="editingData && editDraft as draft" class="todo-data" dir="ltr">
+    <h3>Edit saved entry data</h3>
+    <div class="todo-data-form">
+      <div class="todo-field" *ngFor="let field of dataFields">
+        <label [for]="'data-' + field.name">{{ field.label }}</label>
+        <input
+          *ngIf="field.type !== 'textarea'"
+          type="text"
+          [id]="'data-' + field.name"
+          class="todo-edit-input"
+          [(ngModel)]="draft[field.name]"
+          [ngModelOptions]="{ standalone: true }">
+        <textarea
+          *ngIf="field.type === 'textarea'"
+          [id]="'data-' + field.name"
+          class="todo-edit-input"
+          rows="2"
+          [(ngModel)]="draft[field.name]"
+          [ngModelOptions]="{ standalone: true }"></textarea>
+      </div>
+    </div>
+    <p class="todo-data-note">Saved on this device only. It does not change the public verification result, the saved record, or the QR code.</p>
+    <div class="todo-data-actions">
+      <button type="button" class="btn btn-success btn-sm" (click)="saveDataEdit()">Save data</button>
+      <button type="button" class="btn btn-success btn-sm" (click)="saveDataAndShowTodo()">To-do list</button>
+      <span class="todo-edit-spacer"></span>
+      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="cancelDataEdit()">Cancel</button>
+    </div>
+  </div>
+
   <!-- View mode: tickable steps with their action buttons. -->
-  <ol class="todo-list" *ngIf="!editing">
+  <ol class="todo-list" *ngIf="!editing && !reading && !editingData">
     <li *ngFor="let step of steps; let i = index" [class.done]="done[i]">
       <label class="todo-item">
         <input
