@@ -5,12 +5,14 @@ import { Subscription } from 'rxjs';
 
 import { Firestore, doc, getDoc } from '@angular/fire/firestore';
 import { CardService, CustomsCard } from '../card.service';
+import { AuthService } from '../auth.service';
 import { cardFromToken } from '../card-link';
+import { EntryTodoListComponent } from '../entry-todo-list/entry-todo-list.component';
 
 @Component({
   selector: 'app-verification-card',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, EntryTodoListComponent],
   templateUrl: './verification-card.component.html',
   styleUrl: './verification-card.component.css'
 })
@@ -19,9 +21,18 @@ export class VerificationCardComponent implements OnDestroy {
   private route = inject(ActivatedRoute);
   private firestore = inject(Firestore);
   private cardService = inject(CardService);
+  private auth = inject(AuthService);
   private cardSub?: Subscription;
 
   card: CustomsCard | null = null;
+
+  /** The id from the URL (route param or ?id= token) — the to-do list key. */
+  cardId: string | null = null;
+
+  /** Staff-only: the to-do list shows only when logged in (direct /login link). */
+  get isLoggedIn(): boolean {
+    return this.auth.isLoggedIn;
+  }
 
   constructor() {
     this.loadCard();
@@ -34,6 +45,7 @@ export class VerificationCardComponent implements OnDestroy {
     const id =
       this.route.snapshot.paramMap.get('id') ??
       this.route.snapshot.queryParamMap.get('id');
+    this.cardId = id && id !== 'local' && id !== 'form' ? id : 'local';
 
     // A scanned key opens this same home page. Use that card only —
     // never the card currently saved in this browser.

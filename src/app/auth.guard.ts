@@ -3,30 +3,25 @@ import { CanActivateFn, Router } from '@angular/router';
 
 import { AuthService } from './auth.service';
 
-/** Blocks a route unless the user has logged in; otherwise sends them to /login. */
+/**
+ * Blocks a route unless the user has logged in; otherwise sends them to the
+ * home page — never to /login. Login is reachable only by opening /login
+ * directly (Sameer's own link); no button, link or guard in the app leads
+ * there.
+ */
 export const authGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
 
-  return auth.isLoggedIn ? true : router.createUrlTree(['/login']);
+  return auth.isLoggedIn ? true : router.createUrlTree(['/']);
 };
 
 /**
- * Allows the route when the user is logged in OR when the request carries a
- * card id (as a route param /verification/:id or a query param /?id=...).
- * This lets a scanned QR / shared verification link open publicly without a
- * login, while the bare landing page still requires authentication.
+ * The home page ('') is public: anyone can open it and verify a card without
+ * logging in. A verification link (route param /verification/:id or query
+ * param /?id=...) is likewise public. No branch of this guard redirects to
+ * /login.
  */
-export const publicOrAuthGuard: CanActivateFn = (route) => {
-  const auth = inject(AuthService);
-  const router = inject(Router);
-
-  const id =
-    route.paramMap.get('id') ?? route.queryParamMap.get('id');
-
-  if (id || auth.isLoggedIn) {
-    return true;
-  }
-
-  return router.createUrlTree(['/login']);
+export const publicOrAuthGuard: CanActivateFn = () => {
+  return true;
 };

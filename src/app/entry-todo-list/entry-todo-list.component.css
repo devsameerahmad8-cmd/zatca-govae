@@ -1,0 +1,106 @@
+/* Per-entry to-do list — staff only, shown on the verification page. */
+.todo-panel {
+  margin: 24px 0 8px;
+  padding: 18px 20px;
+  border: 1px solid #c9a227;
+  border-left: 6px solid #00602c;
+  border-radius: 8px;
+  background: #f6fbf7;
+}
+
+.todo-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.todo-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #003d20;
+}
+
+.todo-progress {
+  margin: 0;
+  font-weight: 700;
+  color: #00602c;
+  white-space: nowrap;
+}
+
+.todo-bar {
+  height: 8px;
+  margin: 12px 0 6px;
+  border-radius: 4px;
+  background: #dfe9e1;
+  overflow: hidden;
+}
+
+.todo-bar-fill {
+  height: 100%;
+  background: #c9a227;
+  transition: width 0.2s ease;
+}
+
+.todo-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e2eee4;
+}
+
+.todo-list li:last-child {
+  border-bottom: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  cursor: pointer;
+  margin: 0;
+}
+
+.todo-item input[type='checkbox'] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.todo-check {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  line-height: 20px;
+  text-align: center;
+  font-weight: 700;
+  color: #fff;
+  border: 2px solid #00602c;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.todo-list li.done .todo-check {
+  background: #00602c;
+}
+
+.todo-list li.done .todo-text {
+  color: #5a6b5e;
+  text-decoration: line-through;
+}
+
+.todo-all-done {
+  margin: 12px 0 0;
+  font-weight: 700;
+  color: #00602c;
+}

@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { VerificationCardComponent } from './verification-card/verification-card.component';
+import { HomeComponent } from './home/home.component';
 import { CardFormComponent } from './card-form/card-form.component';
 import { PdfCardComponent } from './pdf-card/pdf-card.component';
 import { LoginComponent } from './login/login.component';
@@ -8,8 +9,13 @@ import { authGuard, publicOrAuthGuard } from './auth.guard';
 
 /**
  * Routes:
- *   'login'             - front-end-only login (default landing until authenticated)
- *   ''                  - verification page; public when ?id= is the 272-character card key
+ *   'login'             - front-end-only login. Reachable ONLY by opening
+ *                         /login directly (Sameer's own link). No button or
+ *                         link anywhere on the site leads here, and no guard
+ *                         redirects here either.
+ *   ''                  - new default home page (green hero + service cards);
+ *                         public, no login needed. With ?id=... it shows the
+ *                         verification result instead, exactly as before.
  *   'verification/:id'  - public verification view for one saved Firestore card
  *   'form'               - hidden admin form (no UI links anywhere; reachable only by URL)
  *   'download'           - print-ready PDF replica (no card loaded until an id is given)
@@ -19,7 +25,7 @@ import { authGuard, publicOrAuthGuard } from './auth.guard';
  */
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
-  { path: '', component: VerificationCardComponent, canActivate: [publicOrAuthGuard] },
+  { path: '', component: HomeComponent, canActivate: [publicOrAuthGuard] },
   { path: 'verification/:id', component: VerificationCardComponent, canActivate: [publicOrAuthGuard] },
   { path: 'v/:id', component: VerificationCardComponent, canActivate: [publicOrAuthGuard] },
   { path: 'form', component: CardFormComponent, canActivate: [authGuard] },

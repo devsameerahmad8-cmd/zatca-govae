@@ -1,0 +1,38 @@
+<section class="todo-panel" dir="ltr" aria-label="To-do list">
+  <header class="todo-head">
+    <h2>To-do list — {{ cardTitle || 'Card' }}</h2>
+    <p class="todo-progress">{{ doneCount }} of {{ steps.length }} done</p>
+  </header>
+
+  <div class="todo-bar" aria-hidden="true">
+    <div class="todo-bar-fill" [style.width.%]="(doneCount / steps.length) * 100"></div>
+  </div>
+
+  <ol class="todo-list">
+    <li *ngFor="let step of steps; let i = index" [class.done]="done[i]">
+      <label class="todo-item">
+        <input
+          type="checkbox"
+          [checked]="done[i]"
+          (change)="toggle(i)"
+          [attr.aria-label]="step.text">
+        <span class="todo-check" aria-hidden="true">{{ done[i] ? '✓' : '' }}</span>
+        <span class="todo-text">{{ step.text }}</span>
+      </label>
+      <a
+        *ngIf="step.action === 'preview' && cardId"
+        class="btn btn-outline-success btn-sm"
+        [routerLink]="['/download', cardId]">{{ step.actionLabel }}</a>
+      <a
+        *ngIf="step.action === 'download' && cardId"
+        class="btn btn-outline-success btn-sm"
+        [routerLink]="['/download', cardId]">{{ step.actionLabel }}</a>
+      <a
+        *ngIf="step.action === 'verify' && cardId"
+        class="btn btn-outline-success btn-sm"
+        [routerLink]="['/verification', cardId]">{{ step.actionLabel }}</a>
+    </li>
+  </ol>
+
+  <p *ngIf="allDone" class="todo-all-done">✓ All tasks done — this card is ready.</p>
+</section>

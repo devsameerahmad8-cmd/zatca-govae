@@ -1,9 +1,10 @@
 <!-- Mirrors original DOM order: header (sticky wrapper) wraps top-header + nav,
      then body-wrapper splits into sidebar (col-lg-2) + main (col-lg-10),
-     then footer. Routed view ('' = verification, 'form' = hidden editor)
+     then footer. Routed view ('' = home page, 'form' = hidden editor)
      renders in the main column via <router-outlet>.
      The app chrome (header/sidebar/footer) is hidden on the full-screen
-     login page via showChrome$. -->
+     login page via showChrome$. Login is reachable only by opening /login
+     directly; nothing on the site links to it. -->
 <ng-container *ngIf="showChrome$ | async; else bare">
   <div class="header sticky">
     <app-top-header></app-top-header>

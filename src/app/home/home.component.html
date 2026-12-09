@@ -1,0 +1,168 @@
+<!-- Red Demo/Test notice — kept prominent, same wording as the login page. -->
+<div class="home-demo-notice" role="note">
+  <strong dir="ltr">Demo / Test site — NOT the official ZATCA website. Do not enter a real password.</strong>
+  <span>موقع تجريبي — ليس الموقع الرسمي لهيئة الزكاة والضريبة والجمارك. لا تدخل كلمة مرور حقيقية.</span>
+</div>
+
+<!-- A scanned QR code / shared verification link shows the card result here,
+     exactly as before — the hero below is only for the plain landing page. -->
+<ng-container *ngIf="hasCardId; else landing">
+  <app-verification-card></app-verification-card>
+</ng-container>
+
+<ng-template #landing>
+  <!-- Green hero carousel: ONE green background for every slide — the colour
+       never changes, only the picture, headline and text rotate every 3s.
+       Slides come from the HERO_SLIDES list in home.component.ts. -->
+  <section class="home-hero" (mouseenter)="pauseHero()" (mouseleave)="resumeHero()">
+    <div
+      class="home-hero-slide"
+      *ngFor="let slide of HERO_SLIDES; let i = index"
+      [class.home-hero-slide-active]="i === currentSlide"
+      [attr.aria-hidden]="i !== currentSlide">
+      <div class="home-hero-inner">
+        <!-- Hero picture: built-in drawing, or your own image (slide.picture). -->
+        <div class="home-hero-picture" aria-hidden="true">
+          <img *ngIf="slide.picture !== 'qr' && slide.picture !== 'card' && slide.picture !== 'print'"
+            [src]="slide.picture" [alt]="slide.title" />
+          <svg *ngIf="slide.picture === 'qr'" viewBox="0 0 48 48" width="56" height="56" fill="none">
+            <rect x="6" y="6" width="14" height="14" rx="2" stroke="#fff" stroke-width="3"/>
+            <rect x="28" y="6" width="14" height="14" rx="2" stroke="#fff" stroke-width="3"/>
+            <rect x="6" y="28" width="14" height="14" rx="2" stroke="#fff" stroke-width="3"/>
+            <path d="M28 28h6v6h-6zM38 28h4M28 38h4M38 38h4M34 32h4" stroke="#ffc627" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <svg *ngIf="slide.picture === 'card'" viewBox="0 0 48 48" width="56" height="56" fill="none">
+            <rect x="8" y="6" width="32" height="36" rx="3" stroke="#fff" stroke-width="3"/>
+            <path d="M16 18h16M16 25h16M16 32h10" stroke="#ffc627" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <svg *ngIf="slide.picture === 'print'" viewBox="0 0 48 48" width="56" height="56" fill="none">
+            <path d="M14 6h20v12H14z" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M10 22a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M14 30h20v12H14z" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="34" cy="22" r="2" fill="#ffc627"/>
+          </svg>
+        </div>
+
+        <h1 class="home-hero-title">{{ slide.title }}</h1>
+        <p class="home-hero-sub">{{ slide.sub }}</p>
+
+        <!-- Verify box lives on slide 1 only. -->
+        <form *ngIf="slide.cta === 'verify'" class="home-verify" (ngSubmit)="verify()" novalidate>
+          <label class="home-verify-label" for="verify-input">رابط التحقق أو رقم البطاقة</label>
+          <div class="home-verify-row">
+            <input
+              #verifyInputEl
+              id="verify-input"
+              type="text"
+              class="home-verify-input"
+              [(ngModel)]="verifyInput"
+              name="verifyInput"
+              dir="ltr"
+              placeholder="https://…/verification/…  أو رقم البطاقة"
+              autocomplete="off" />
+            <button type="submit" class="home-verify-btn">تحقق الآن</button>
+          </div>
+          <p class="home-verify-error" *ngIf="verifyError">
+            أدخل رابط التحقق أو رقم البطاقة أولاً
+          </p>
+        </form>
+
+        <!-- Slides 2–3: staff-only buttons — hidden when logged out, never to login. -->
+        <ng-container *ngIf="slide.cta !== 'verify'">
+          <a *ngIf="isLoggedIn && slide.cta === 'new'" class="home-verify-btn home-hero-cta" routerLink="/form">{{ slide.ctaLabel }}</a>
+          <a *ngIf="isLoggedIn && slide.cta === 'download'" class="home-verify-btn home-hero-cta" routerLink="/download">{{ slide.ctaLabel }}</a>
+          <p *ngIf="!isLoggedIn" class="home-hero-staff">للموظفين فقط — عبر رابط الدخول المباشر</p>
+        </ng-container>
+
+        <p class="home-hero-note" *ngIf="slide.cta === 'verify'">
+          تظهر بيانات البطاقة فقط لمن لديه رابط التحقق الخاص بها.
+        </p>
+      </div>
+    </div>
+
+    <!-- Dots: tap to jump to a slide. -->
+    <div class="home-hero-dots" role="tablist" aria-label="شرائح الصفحة الرئيسية">
+      <button
+        type="button"
+        class="home-hero-dot"
+        *ngFor="let slide of HERO_SLIDES; let i = index"
+        [class.home-hero-dot-active]="i === currentSlide"
+        (click)="goToSlide(i)"
+        [attr.aria-label]="'الشريحة ' + (i + 1) + ': ' + slide.title"></button>
+    </div>
+  </section>
+
+  <!-- Service cards: only functions this app really has. -->
+  <section class="home-services">
+    <h2 class="home-services-title">خدمات البطاقة الجمركية</h2>
+
+    <div class="home-cards">
+      <!-- 1. Verify a card — public -->
+      <article class="home-card">
+        <div class="home-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+            <rect x="6" y="6" width="14" height="14" rx="2" stroke="#007a3d" stroke-width="3"/>
+            <rect x="28" y="6" width="14" height="14" rx="2" stroke="#007a3d" stroke-width="3"/>
+            <rect x="6" y="28" width="14" height="14" rx="2" stroke="#007a3d" stroke-width="3"/>
+            <path d="M28 28h6v6h-6zM38 28h4M28 38h4M38 38h4M34 32h4" stroke="#007a3d" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>التحقق من البطاقة</h3>
+        <p>امسح رمز QR الخاص بالبطاقة أو الصق رابط التحقق لعرض بياناتها والتحقق منها.</p>
+        <button type="button" class="home-card-btn" (click)="focusVerify()">تحقق من بطاقة</button>
+      </article>
+
+      <!-- 2. New card — staff only; disabled when logged out, never links to login -->
+      <article class="home-card" [class.home-card-disabled]="!isLoggedIn">
+        <div class="home-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+            <rect x="8" y="6" width="32" height="36" rx="3" stroke="#007a3d" stroke-width="3"/>
+            <path d="M16 18h16M16 25h16M16 32h10" stroke="#007a3d" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>إدخال بطاقة جديدة</h3>
+        <p>أدخل بيانات بطاقة جمركية جديدة واحفظها ليتم إنشاء رابط التحقق ورمز QR الخاص بها.</p>
+        <a *ngIf="isLoggedIn" class="home-card-btn" routerLink="/form">إدخال بطاقة</a>
+        <p *ngIf="!isLoggedIn" class="home-card-staff">للموظفين فقط — عبر رابط الدخول المباشر</p>
+      </article>
+
+      <!-- 3. Download / print — staff only; disabled when logged out -->
+      <article class="home-card" [class.home-card-disabled]="!isLoggedIn">
+        <div class="home-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+            <path d="M14 6h20v12H14z" stroke="#007a3d" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M10 22a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-4" stroke="#007a3d" stroke-width="3" stroke-linecap="round"/>
+            <path d="M14 30h20v12H14z" stroke="#007a3d" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="34" cy="22" r="2" fill="#007a3d"/>
+          </svg>
+        </div>
+        <h3>تنزيل وطباعة البطاقة</h3>
+        <p>اطبع نسخة من البطاقة بصيغة PDF بنفس تصميم البطاقة الأصلية.</p>
+        <a *ngIf="isLoggedIn" class="home-card-btn" routerLink="/download">تنزيل وطباعة</a>
+        <p *ngIf="!isLoggedIn" class="home-card-staff">للموظفين فقط — عبر رابط الدخول المباشر</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- How verification works -->
+  <section class="home-steps">
+    <h2 class="home-services-title">كيف يعمل التحقق؟</h2>
+    <ol class="home-steps-list">
+      <li>
+        <span class="home-step-num">1</span>
+        <h3>امسح الرمز أو الصق الرابط</h3>
+        <p>امسح رمز QR الموجود على البطاقة، أو الصق رابط التحقق في الخانة أعلاه.</p>
+      </li>
+      <li>
+        <span class="home-step-num">2</span>
+        <h3>تظهر بيانات البطاقة</h3>
+        <p>تظهر بيانات البطاقة الجمركية كاملة: المركبة، المالك، والرسوم.</p>
+      </li>
+      <li>
+        <span class="home-step-num">3</span>
+        <h3>قارن البيانات بالبطاقة</h3>
+        <p>تأكد من مطابقة الاسم ورقم البطاقة والتواريخ لما هو مطبوع على البطاقة.</p>
+      </li>
+    </ol>
+  </section>
+</ng-template>

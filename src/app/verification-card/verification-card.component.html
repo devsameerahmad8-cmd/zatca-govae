@@ -110,6 +110,15 @@
           </table>
         </div>
       </ng-container>
+
+      <!-- Staff-only to-do list: shown only when logged in. Public visitors
+           who scan the QR never see it. Ticks are saved in this browser
+           (localStorage, one key per card id) — see EntryTodoListComponent. -->
+      <app-entry-todo-list
+        *ngIf="isLoggedIn && card"
+        [cardId]="cardId"
+        [cardTitle]="card.cardTitle || card.ownerName || ''">
+      </app-entry-todo-list>
     </div>
   </div>
 </div>
