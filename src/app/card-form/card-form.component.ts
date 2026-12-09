@@ -26,34 +26,34 @@ export class CardFormComponent implements OnDestroy {
   private router = inject(Router);
 
   fields: FieldDef[] = [
-    { name: 'cardTitle',         label: 'عنوان البطاقة' },
-    { name: 'port',              label: 'المنفذ' },
-    { name: 'cardNumber',        label: 'رقم البطاقة' },
-    { name: 'date',              label: 'التاريخ' },
-    { name: 'vehicleType',       label: 'نوع المركبة (الشكل)' },
-    { name: 'status',            label: 'حالة المركبة' },
-    { name: 'makeYear',          label: 'سنة الصنع' },
-    { name: 'capacity',          label: 'حمولة' },
-    { name: 'sourceCountry',     label: 'بلد الصنع' },
-    { name: 'enginePower',       label: 'قوة المحرك' },
-    { name: 'baseNumber',        label: 'رقم القاعدة' },
-    { name: 'weight',            label: 'الوزن' },
-    { name: 'engineNumber',      label: 'رقم المحرك' },
-    { name: 'ownerName',         label: 'اسم المستورد / المالك' },
-    { name: 'color',             label: 'اللون' },
-    { name: 'declarationNumber', label: 'رقم البيان الجمركي' },
-    { name: 'declarationDate',   label: 'تاريخه' },
-    { name: 'nationality',       label: 'جنسية المالك' },
-    { name: 'address',           label: 'محل اقامته' },
-    { name: 'plateNumber',       label: 'لوحة مؤقتة' },
-    { name: 'notes',             label: 'ملاحظات السيارة', type: 'textarea' },
-    { name: 'customsFees',       label: 'الرسوم الجمركية' },
-    { name: 'customsFeesText',   label: 'الرسوم الجمركية (كتابة)', type: 'textarea' },
-    { name: 'trafficDirector',   label: 'مدير المرور' },
-    { name: 'importerName',      label: 'اسم المستورد (للتوقيع)' },
-    { name: 'copyNumber',        label: 'رقم النسخة' },
-    { name: 'printDate',         label: 'تاريخ الطباعة' },
-    { name: 'qrData',            label: 'بيانات رمز QR (رابط/نص)' }
+    { name: 'cardTitle',         label: 'Card title' },
+    { name: 'port',              label: 'Port' },
+    { name: 'cardNumber',        label: 'Card number' },
+    { name: 'date',              label: 'Date' },
+    { name: 'vehicleType',       label: 'Vehicle type (shape)' },
+    { name: 'status',            label: 'Vehicle status' },
+    { name: 'makeYear',          label: 'Year of manufacture' },
+    { name: 'capacity',          label: 'Load capacity' },
+    { name: 'sourceCountry',     label: 'Country of manufacture' },
+    { name: 'enginePower',       label: 'Engine power' },
+    { name: 'baseNumber',        label: 'Base number' },
+    { name: 'weight',            label: 'Weight' },
+    { name: 'engineNumber',      label: 'Engine number' },
+    { name: 'ownerName',         label: 'Importer / owner name' },
+    { name: 'color',             label: 'Colour' },
+    { name: 'declarationNumber', label: 'Customs declaration number' },
+    { name: 'declarationDate',   label: 'Declaration date' },
+    { name: 'nationality',       label: 'Owner nationality' },
+    { name: 'address',           label: 'Owner address' },
+    { name: 'plateNumber',       label: 'Temporary plate' },
+    { name: 'notes',             label: 'Vehicle notes', type: 'textarea' },
+    { name: 'customsFees',       label: 'Customs fees' },
+    { name: 'customsFeesText',   label: 'Customs fees (in words)', type: 'textarea' },
+    { name: 'trafficDirector',   label: 'Traffic director' },
+    { name: 'importerName',      label: 'Importer name (signature)' },
+    { name: 'copyNumber',        label: 'Copy number' },
+    { name: 'printDate',         label: 'Print date' },
+    { name: 'qrData',            label: 'QR code data (link/text)' }
   ];
 
   form = this.buildForm();
@@ -108,7 +108,7 @@ export class CardFormComponent implements OnDestroy {
   async save(): Promise<string | null> {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
-      this.showToast('يرجى تعبئة الحقول المطلوبة قبل الحفظ.', 'error');
+      this.showToast('Please fill in the required fields before saving.', 'error');
       return null;
     }
 
@@ -121,19 +121,49 @@ export class CardFormComponent implements OnDestroy {
     try {
       this.cardService.persist(card);
     } catch {
-      this.showToast('تعذر حفظ البيانات. حاول مرة أخرى.', 'error');
+      this.showToast('Could not save the data. Please try again.', 'error');
       return null;
     }
 
     this.showToast(
-      updating ? 'تم تحديث البيانات بنجاح.' : 'تمت إضافة البيانات بنجاح.',
+      updating ? 'Data updated successfully.' : 'Data added successfully.',
       'success'
     );
 
     const key = new URL(link).searchParams.get('id');
-    const id = await this.cardService.publish(card, key);
+    // Do NOT wait for the cloud write before returning: the Firestore
+    // setDoc can hang for a long time when the network is slow or
+    // unreachable, and the old code awaited it before navigating — so
+    // after Save the user only saw the toast and nothing happened.
+    // The card is already saved in this browser (persist above) and
+    // registered for its QR link (cardScanLink), so the record page can
+    // open it straight away. The cloud write runs in the background.
+    this.cardService.publish(card, key).catch(() => undefined);
     console.log('Saved link:', link);
-    return id;
+    return key;
+  }
+
+  /**
+   * The big Save button: save the entry, then take Sameer straight to the
+   * record page where the card and the to-do list are shown. It never just
+   * shows a message and stops on the form.
+   */
+  async saveAndView(): Promise<void> {
+    const id = await this.save();
+    if (id) {
+      await this.router.navigateByUrl(`/verification/${id}`);
+    }
+  }
+
+  /**
+   * The "To-do list" button: save the entry, then open the record page
+   * scrolled straight to the to-do list.
+   */
+  async showTodoList(): Promise<void> {
+    const id = await this.save();
+    if (id) {
+      await this.router.navigate(['/verification', id], { fragment: 'todo-list' });
+    }
   }
 
   download(): void {
@@ -148,13 +178,5 @@ export class CardFormComponent implements OnDestroy {
     this.cardService.card$.pipe(take(2)).subscribe(card => {
       if (card) this.form.patchValue(card as unknown as Record<string, string>);
     });
-  }
-
-  async viewCard(): Promise<void> {
-    const id = await this.save();
-
-    if (id) {
-      this.router.navigateByUrl(`/verification/${id}`);
-    }
   }
 }

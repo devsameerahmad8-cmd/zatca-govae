@@ -91,6 +91,15 @@
   margin-inline-start: auto;
 }
 
+/* The Save and To-do list buttons: big and obvious — the two main actions. */
+.btn-save-big {
+  font-size: 18px;
+  font-weight: 700;
+  padding: 14px 32px;
+  min-width: 170px;
+  border-radius: 10px;
+}
+
 .form-toast {
   position: fixed;
   top: 132px;

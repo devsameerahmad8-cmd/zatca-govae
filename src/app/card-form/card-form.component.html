@@ -3,12 +3,12 @@
     <div class="card-form-shell">
 
       <header class="form-head">
-        <h1>تعديل بيانات البطاقة الجمركية</h1>
+        <h1>Edit customs card details</h1>
         <p class="hint">
-          هذا النموذج مخفي ولا يظهر في القوائم. يتم حفظ التعديلات في المتصفح
-          (localStorage). لتحديث الملف الافتراضي
-          <code>assets/card-data.json</code> اضغط
-          <strong>تحميل JSON</strong> واستبدل الملف على القرص.
+          This form is hidden and does not appear in the menus. Changes are
+          saved in the browser (localStorage). To update the default
+          <code>assets/card-data.json</code> file, press
+          <strong>Download JSON</strong> and replace the file on disk.
         </p>
       </header>
 
@@ -24,12 +24,12 @@
           [class.bi-check-circle-fill]="toast.kind === 'success'"
           [class.bi-exclamation-circle-fill]="toast.kind === 'error'"></i>
         <span class="toast-text">{{ toast.message }}</span>
-        <button type="button" class="toast-close" (click)="dismissToast()" aria-label="إغلاق">
+        <button type="button" class="toast-close" (click)="dismissToast()" aria-label="Close">
           ×
         </button>
       </div>
 
-      <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <form [formGroup]="form" (ngSubmit)="saveAndView()" novalidate>
         <div class="form-grid">
           <div class="form-field" *ngFor="let f of fields">
             <label [for]="f.name">{{ f.label }}</label>
@@ -48,15 +48,15 @@
         </div>
 
         <div class="form-actions">
-          <button type="submit" class="btn btn-primary">حفظ</button>
-          <button type="button" class="btn btn-success" (click)="viewCard()">
-            حفظ وعرض البطاقة
+          <button type="submit" class="btn btn-primary btn-save-big">Save</button>
+          <button type="button" class="btn btn-success btn-save-big" (click)="showTodoList()">
+            To-do list
           </button>
           <button type="button" class="btn btn-outline-secondary" (click)="download()">
-            تحميل JSON
+            Download JSON
           </button>
           <button type="button" class="btn btn-outline-danger ms-auto" (click)="reset()">
-            استعادة الإعدادات الافتراضية
+            Reset to defaults
           </button>
         </div>
       </form>

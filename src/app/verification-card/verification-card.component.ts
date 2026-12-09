@@ -53,6 +53,7 @@ export class VerificationCardComponent implements OnDestroy {
       const saved = cardFromToken(id);
       if (saved) {
         this.card = saved;
+        this.scrollToTodoIfRequested();
         return;
       }
 
@@ -63,10 +64,26 @@ export class VerificationCardComponent implements OnDestroy {
         console.error(' Firebase load error:', error);
         this.card = null;
       }
+      this.scrollToTodoIfRequested();
       return;
     }
 
-    this.cardSub = this.cardService.card$.subscribe(card => (this.card = card));
+    this.cardSub = this.cardService.card$.subscribe(card => {
+      this.card = card;
+      this.scrollToTodoIfRequested();
+    });
+  }
+
+  /**
+   * The "To-do list" button navigates here with fragment 'todo-list'.
+   * Once the card (and the staff-only list below it) has rendered, scroll
+   * straight to the list so Sameer sees it immediately.
+   */
+  private scrollToTodoIfRequested(): void {
+    if (this.route.snapshot.fragment !== 'todo-list') return;
+    setTimeout(() => {
+      document.getElementById('todo-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 200);
   }
 
   ngOnDestroy(): void {
