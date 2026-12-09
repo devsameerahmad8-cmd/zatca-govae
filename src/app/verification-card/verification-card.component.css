@@ -1,3 +1,30 @@
 :host {
   display: block;
 }
+
+/* Staff-only bar on the saved-entry (record) page. */
+.saved-entry-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 16px 0 4px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  color: #003d20;
+  background: #f6fbf7;
+  border: 1px solid #c9a227;
+  border-left: 6px solid #00602c;
+  border-radius: 6px;
+}
+
+.saved-entry-links {
+  display: flex;
+  gap: 16px;
+}
+
+.saved-entry-links a {
+  font-weight: 700;
+  color: #00602c;
+}

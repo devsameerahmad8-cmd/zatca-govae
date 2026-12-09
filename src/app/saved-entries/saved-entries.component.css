@@ -1,0 +1,60 @@
+/* Saved entries — staff only. */
+.saved-entries-shell {
+  max-width: 980px;
+  margin: 24px auto 40px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #dfe9e1;
+  border-radius: 8px;
+}
+
+.saved-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.saved-head h1 {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  color: #003d20;
+}
+
+.saved-head .hint {
+  margin: 0;
+  color: #5a6b5e;
+}
+
+.saved-empty {
+  margin: 16px 0;
+  padding: 16px;
+  background: #f6fbf7;
+  border: 1px solid #dfe9e1;
+  border-radius: 6px;
+}
+
+.saved-table {
+  margin: 0;
+}
+
+.saved-table th {
+  color: #003d20;
+  white-space: nowrap;
+}
+
+.saved-actions {
+  white-space: nowrap;
+}
+
+.saved-actions .btn + .btn {
+  margin-left: 6px;
+}
+
+.saved-note {
+  margin: 16px 0 0;
+  font-size: 0.85rem;
+  color: #5a6b5e;
+}

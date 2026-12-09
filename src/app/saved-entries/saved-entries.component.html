@@ -1,0 +1,53 @@
+<div class="inner-page">
+  <div class="container">
+    <div class="saved-entries-shell" dir="ltr">
+      <header class="saved-head">
+        <div>
+          <h1>Saved entries</h1>
+          <p class="hint">
+            Every card saved in this browser, newest first. Open one to see
+            the saved entry, its card and its to-do list.
+          </p>
+        </div>
+        <a class="btn btn-success" routerLink="/form">+ New entry</a>
+      </header>
+
+      <p *ngIf="entries.length === 0" class="saved-empty">
+        No saved entries yet in this browser. Save a card from the
+        <a routerLink="/form">new entry form</a> and it will appear here.
+      </p>
+
+      <table *ngIf="entries.length > 0" class="table saved-table">
+        <thead>
+          <tr>
+            <th>Card title</th>
+            <th>Card number</th>
+            <th>Date</th>
+            <th>Vehicle type</th>
+            <th>Saved</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let entry of entries">
+            <td>{{ entry.cardTitle || '—' }}</td>
+            <td>{{ entry.cardNumber || '—' }}</td>
+            <td>{{ entry.date || '—' }}</td>
+            <td>{{ entry.vehicleType || '—' }}</td>
+            <td>{{ entry.savedAt | date: 'medium' }}</td>
+            <td class="saved-actions">
+              <a class="btn btn-outline-success btn-sm" [routerLink]="['/verification', entry.token]">View saved entry</a>
+              <a class="btn btn-outline-secondary btn-sm" [routerLink]="['/verification', entry.token]" fragment="todo-list">To-do list</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p *ngIf="entries.length > 0" class="saved-note">
+        This list only shows entries saved in this browser. Entries saved on
+        another device do not appear here — open them from their QR code or
+        verification link instead.
+      </p>
+    </div>
+  </div>
+</div>

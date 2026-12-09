@@ -1,14 +1,22 @@
 <section class="todo-panel" id="todo-list" dir="ltr" aria-label="To-do list">
   <header class="todo-head">
     <h2>To-do list — {{ cardTitle || 'Card' }}</h2>
-    <p class="todo-progress">{{ doneCount }} of {{ steps.length }} done</p>
+    <div class="todo-head-actions">
+      <p class="todo-progress">{{ doneCount }} of {{ steps.length }} done</p>
+      <button
+        *ngIf="!editing"
+        type="button"
+        class="btn btn-outline-success btn-sm"
+        (click)="startEditing()">Edit</button>
+    </div>
   </header>
 
   <div class="todo-bar" aria-hidden="true">
     <div class="todo-bar-fill" [style.width.%]="(doneCount / steps.length) * 100"></div>
   </div>
 
-  <ol class="todo-list">
+  <!-- View mode: tickable steps with their action buttons. -->
+  <ol class="todo-list" *ngIf="!editing">
     <li *ngFor="let step of steps; let i = index" [class.done]="done[i]">
       <label class="todo-item">
         <input
@@ -34,5 +42,34 @@
     </li>
   </ol>
 
-  <p *ngIf="allDone" class="todo-all-done">✓ All tasks done — this card is ready.</p>
+  <!-- Edit mode: change the text, remove a step, or add a new one. -->
+  <ol class="todo-list todo-edit" *ngIf="editing">
+    <li *ngFor="let step of steps; let i = index">
+      <span class="todo-edit-num" aria-hidden="true">{{ i + 1 }}</span>
+      <input
+        type="text"
+        class="todo-edit-input"
+        [(ngModel)]="step.text"
+        (ngModelChange)="persist()"
+        [attr.aria-label]="'Step ' + (i + 1) + ' text'"
+        placeholder="Step text">
+      <button
+        type="button"
+        class="todo-remove"
+        (click)="removeStep(i)"
+        [attr.aria-label]="'Remove step ' + (i + 1)">×</button>
+    </li>
+  </ol>
+
+  <div class="todo-edit-actions" *ngIf="editing">
+    <button type="button" class="btn btn-outline-success btn-sm" (click)="addStep()">+ Add step</button>
+    <button type="button" class="btn btn-outline-secondary btn-sm" (click)="resetSteps()">Reset to default steps</button>
+    <span class="todo-edit-spacer"></span>
+    <button type="button" class="btn btn-outline-secondary btn-sm" (click)="cancelEditing()">Cancel</button>
+    <button type="button" class="btn btn-success btn-sm" (click)="finishEditing()">Done</button>
+  </div>
+
+  <p class="todo-edit-note" *ngIf="editing">Edits are saved in this browser only — they are not shown to anyone who scans the QR code.</p>
+
+  <p *ngIf="allDone && !editing" class="todo-all-done">✓ All tasks done — this card is ready.</p>
 </section>

@@ -1,6 +1,6 @@
 import { Component, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Subscription } from 'rxjs';
 
 import { Firestore, doc, getDoc } from '@angular/fire/firestore';
@@ -12,7 +12,7 @@ import { EntryTodoListComponent } from '../entry-todo-list/entry-todo-list.compo
 @Component({
   selector: 'app-verification-card',
   standalone: true,
-  imports: [CommonModule, EntryTodoListComponent],
+  imports: [CommonModule, RouterModule, EntryTodoListComponent],
   templateUrl: './verification-card.component.html',
   styleUrl: './verification-card.component.css'
 })

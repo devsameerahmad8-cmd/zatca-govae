@@ -5,6 +5,56 @@ export const KEY_LENGTH = 272;
 
 const STORE_KEY = 'zatca-card-links';
 
+/** Staff-only index of saved entries, kept in this browser only (localStorage).
+ * One short row per saved card, newest first — used by the "Saved entries"
+ * page so Sameer can find a saved entry again after closing the form.
+ * It is NOT written to Firestore: the `cards` documents are the public
+ * verification records, and this index is staff workflow state. Entries
+ * saved on another device/browser do not appear here. */
+const SAVED_ENTRIES_KEY = 'zatca-saved-entries';
+
+export interface SavedEntry {
+  token: string;
+  cardTitle: string;
+  cardNumber: string;
+  date: string;
+  vehicleType: string;
+  savedAt: number;
+}
+
+/** All saved entries in this browser, newest first. */
+export function listSavedEntries(): SavedEntry[] {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(SAVED_ENTRIES_KEY) || '[]') as unknown;
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (e): e is SavedEntry => !!e && typeof e.token === 'string'
+    );
+  } catch {
+    localStorage.removeItem(SAVED_ENTRIES_KEY);
+    return [];
+  }
+}
+
+function recordSavedEntry(card: CustomsCard, token: string): void {
+  try {
+    const entries = listSavedEntries().filter(e => e.token !== token);
+    entries.unshift({
+      token,
+      cardTitle: card.cardTitle || '',
+      cardNumber: card.cardNumber || '',
+      date: card.date || '',
+      vehicleType: card.vehicleType || '',
+      savedAt: Date.now()
+    });
+    // Keep the list bounded — the newest 100 entries are plenty.
+    localStorage.setItem(SAVED_ENTRIES_KEY, JSON.stringify(entries.slice(0, 100)));
+  } catch {
+    // Index write failed — the card itself is still saved; the list just
+    // won't show this entry on this browser.
+  }
+}
+
 /** Fields that identify a card. `qrData` is the link itself, so it is not part of the id. */
 const CARD_FIELDS: (keyof CustomsCard)[] = [
   'cardTitle',
@@ -53,6 +103,7 @@ export async function cardScanLink(card: CustomsCard): Promise<string> {
   const registry = readRegistry();
   registry[token] = stored;
   localStorage.setItem(STORE_KEY, JSON.stringify(registry));
+  recordSavedEntry(card, token);
   return link;
 }
 

@@ -111,6 +111,16 @@
         </div>
       </ng-container>
 
+      <!-- Staff-only bar: this IS the saved entry, opened after Save.
+           Public visitors who scan the QR never see it. -->
+      <div *ngIf="isLoggedIn && card" class="saved-entry-bar" dir="ltr">
+        <span><strong>Saved entry</strong> — this is the entry you just saved.</span>
+        <span class="saved-entry-links">
+          <a routerLink="/entries">View all saved entries</a>
+          <a routerLink="/form">New entry</a>
+        </span>
+      </div>
+
       <!-- Staff-only to-do list: shown only when logged in. Public visitors
            who scan the QR never see it. Ticks are saved in this browser
            (localStorage, one key per card id) — see EntryTodoListComponent. -->

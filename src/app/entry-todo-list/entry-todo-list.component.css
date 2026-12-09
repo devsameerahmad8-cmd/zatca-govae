@@ -104,3 +104,79 @@
   font-weight: 700;
   color: #00602c;
 }
+
+.todo-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Edit mode */
+.todo-edit li {
+  align-items: center;
+}
+
+.todo-edit-num {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #00602c;
+  border: 2px solid #00602c;
+  border-radius: 50%;
+}
+
+.todo-edit-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  font-size: 1rem;
+  border: 1px solid #9db8a4;
+  border-radius: 4px;
+  background: #fff;
+  color: #222;
+}
+
+.todo-edit-input:focus {
+  outline: 2px solid #00602c;
+  outline-offset: 0;
+}
+
+.todo-remove {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  line-height: 1;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #a00;
+  border: 1px solid #d8a0a0;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.todo-remove:hover {
+  background: #fdecea;
+}
+
+.todo-edit-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.todo-edit-spacer {
+  flex: 1;
+}
+
+.todo-edit-note {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: #5a6b5e;
+}
