@@ -2,25 +2,6 @@
    Own design: layout idea only from the ZATCA homepage, no ZATCA logo
    or copied wording. Palette: deep green hero, white cards, gold accent. */
 
-.home-demo-notice {
-  background: #b00020;
-  color: #fff;
-  text-align: center;
-  padding: 10px 16px;
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-.home-demo-notice strong {
-  display: block;
-  font-size: 16px;
-}
-
-.home-demo-notice span {
-  display: block;
-  direction: rtl;
-}
-
 /* Hero carousel: ONE green background for every slide — the colour never
    changes. Only the picture, headline and text rotate (every 3 seconds). */
 .home-hero-slide {
@@ -39,15 +20,15 @@
 }
 
 .home-hero-picture {
-  width: 96px;
-  height: 96px;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.14);
   border: 2px solid rgba(255, 255, 255, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 20px;
+  margin: 0 auto 16px;
 }
 
 .home-hero-picture img {
@@ -73,7 +54,7 @@
   display: flex;
   gap: 8px;
   justify-content: center;
-  margin-top: 28px;
+  margin-top: 20px;
 }
 
 .home-hero-dot {
@@ -93,10 +74,44 @@
 }
 
 .home-hero {
+  /* Full-bleed like the reference homepage: the hero spans the whole
+     viewport width, edge to edge — NOT a smaller box inside the main
+     column. It breaks out of the column (5rem left padding, 2.5rem right
+     padding, 327px sidebar on the right in the desktop layout). The
+     column also has margin: 0 auto, so the leftover slack is split
+     equally on both sides — the formulas below account for that:
+       margin-left  = -(half the slack + left padding)
+       margin-right = -(half the slack + sidebar + right padding)
+     Both are written in % of the column so the breakout stays exact at
+     any viewport width (desktop cap: column max-width = 100% - 327px).
+     position + z-index lift it above the static sidebar it covers. */
+  position: relative;
+  z-index: 1;
+  margin-top: -2.5rem;
+  margin-left: calc(100% / 12 - 206.25px);
+  margin-right: calc(-100% / 12 - 240.75px);
   background: linear-gradient(135deg, #003d20 0%, #00602c 55%, #00843d 100%);
   color: #fff;
   text-align: center;
-  padding: 64px 20px 56px;
+  padding: 48px 20px 44px;
+}
+
+/* White "learn more" button on slide 1, like the reference hero. */
+.home-hero-more {
+  display: inline-block;
+  margin-top: 18px;
+  background: #fff;
+  color: #003d20;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 34px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.home-hero-more:hover {
+  background: #eafaf1;
 }
 
 .home-hero-inner {
@@ -114,7 +129,7 @@
 .home-hero-sub {
   font-size: 19px;
   line-height: 1.8;
-  margin: 0 0 28px;
+  margin: 0 0 22px;
   color: #d9f2e4;
 }
 
@@ -169,7 +184,7 @@
 }
 
 .home-hero-note {
-  margin: 20px 0 0;
+  margin: 14px 0 0;
   font-size: 14px;
   color: #bfe6cf;
 }
@@ -180,12 +195,30 @@
   padding: 48px 20px 8px;
 }
 
+/* Heading row like the reference: title on the right, "view all" on the left. */
+.home-services-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
 .home-services-title {
-  text-align: center;
   font-size: 26px;
   font-weight: 800;
   color: #003d20;
-  margin: 0 0 28px;
+  margin: 0;
+}
+
+.home-services-all {
+  font-size: 15px;
+  color: #007a3d;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-services-all:hover {
+  text-decoration: underline;
 }
 
 .home-cards {
@@ -194,27 +227,27 @@
   gap: 20px;
 }
 
+/* Cards like the reference: right-aligned text, small icon at the top,
+   green link list, grey "view all" button at the bottom. */
 .home-card {
   background: #fff;
   border: 1px solid #dce8df;
   border-radius: 12px;
   padding: 28px 22px;
-  text-align: center;
+  text-align: right;
   box-shadow: 0 2px 10px rgba(0, 61, 32, 0.06);
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
 }
 
 .home-card-icon {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: #e8f5ee;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin-bottom: 16px;
+  justify-content: flex-start;
+  margin-bottom: 14px;
 }
 
 .home-card h3 {
@@ -228,34 +261,63 @@
   font-size: 15px;
   line-height: 1.9;
   color: #444;
-  margin: 0 0 18px;
+  margin: 0 0 14px;
   flex: 1;
 }
 
-.home-card-btn {
-  display: inline-block;
-  background: #007a3d;
-  color: #fff;
+/* Green link list inside each card — only real actions this app has. */
+.home-card-links {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.home-card-links li {
+  margin: 0 0 6px;
+}
+
+.home-card-link {
+  background: none;
   border: none;
-  border-radius: 8px;
-  padding: 10px 26px;
+  padding: 0;
+  font: inherit;
   font-size: 15px;
+  color: #007a3d;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.home-card-link::after {
+  content: "‹";
+  margin-inline-start: 6px;
+}
+
+.home-card-link:hover {
+  text-decoration: underline;
+}
+
+/* Grey "view all" button at the bottom of each card. */
+.home-card-all {
+  align-self: flex-end;
+  display: inline-block;
+  background: #f0f0f0;
+  color: #333;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 22px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   text-decoration: none;
 }
 
-.home-card-btn:hover {
-  background: #00602c;
-  color: #fff;
+.home-card-all:hover {
+  background: #e2e2e2;
+  color: #333;
 }
 
 .home-card-disabled {
   opacity: 0.75;
-}
-
-.home-card-disabled .home-card-icon {
-  background: #f0f0f0;
 }
 
 .home-card-staff {
@@ -263,6 +325,62 @@
   color: #888;
   margin: 0;
   flex: 0;
+}
+
+/* "In numbers" band like the reference: full-bleed light-grey strip. */
+.home-numbers {
+  position: relative;
+  z-index: 1;
+  margin: 40px 0 0;
+  margin-left: calc(100% / 12 - 206.25px);
+  margin-right: calc(-100% / 12 - 240.75px);
+  background: #f5f5f5;
+  padding: 40px 20px 48px;
+}
+
+.home-numbers-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.home-numbers .home-services-title {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.home-numbers-sub {
+  text-align: center;
+  color: #555;
+  font-size: 15px;
+  margin: 0 0 28px;
+}
+
+.home-numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.home-number-value {
+  display: block;
+  font-size: 44px;
+  font-weight: 800;
+  color: #007a3d;
+  line-height: 1.2;
+}
+
+.home-number-label {
+  display: block;
+  font-size: 15px;
+  color: #333;
+  margin-top: 6px;
+}
+
+/* Steps heading stays centred (it shares .home-services-title). */
+.home-steps .home-services-title {
+  text-align: center;
+  margin-bottom: 28px;
 }
 
 .home-steps {
@@ -315,6 +433,16 @@
   margin: 0;
 }
 
+@media (max-width: 991.98px) {
+  /* Sidebar is a fixed drawer here, so the main column is full width:
+     the breakout only needs to cover the column padding. */
+  .home-hero,
+  .home-numbers {
+    margin-left: -5rem;
+    margin-right: -2.5rem;
+  }
+}
+
 @media (max-width: 820px) {
   .home-hero-title {
     font-size: 28px;
@@ -331,5 +459,9 @@
   .home-cards,
   .home-steps-list {
     grid-template-columns: 1fr;
+  }
+
+  .home-numbers-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

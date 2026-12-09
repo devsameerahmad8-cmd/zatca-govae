@@ -1,11 +1,9 @@
-<!-- Red Demo/Test notice — kept prominent, same wording as the login page. -->
-<div class="home-demo-notice" role="note">
-  <strong dir="ltr">Demo / Test site — NOT the official ZATCA website. Do not enter a real password.</strong>
-  <span>موقع تجريبي — ليس الموقع الرسمي لهيئة الزكاة والضريبة والجمارك. لا تدخل كلمة مرور حقيقية.</span>
-</div>
-
 <!-- A scanned QR code / shared verification link shows the card result here,
-     exactly as before — the hero below is only for the plain landing page. -->
+     exactly as before — the hero below is only for the plain landing page.
+     NOTE 2026-12-09 (Sameer): the red Demo/Test notice was removed from this
+     page AND from the QR result view (both render here). It stays on the
+     login page only. That means visitors no longer see the warning that this
+     is a demo, not the official ZATCA site. -->
 <ng-container *ngIf="hasCardId; else landing">
   <app-verification-card></app-verification-card>
 </ng-container>
@@ -77,6 +75,9 @@
         <p class="home-hero-note" *ngIf="slide.cta === 'verify'">
           تظهر بيانات البطاقة فقط لمن لديه رابط التحقق الخاص بها.
         </p>
+
+        <!-- White "learn more" button, like the reference hero — scrolls to the cards. -->
+        <button type="button" class="home-hero-more" *ngIf="slide.cta === 'verify'" (click)="scrollToServices()">لمعرفة المزيد</button>
       </div>
     </div>
 
@@ -92,11 +93,15 @@
     </div>
   </section>
 
-  <!-- Service cards: only functions this app really has. -->
-  <section class="home-services">
-    <h2 class="home-services-title">خدمات البطاقة الجمركية</h2>
+  <!-- Service cards: only functions this app really has.
+       Heading row like the reference: title on the right, "view all" on the left. -->
+  <section class="home-services" id="home-services">
+    <div class="home-services-head">
+      <h2 class="home-services-title">أبرز الخدمات</h2>
+      <a class="home-services-all" href="#home-cards">عرض كل الخدمات</a>
+    </div>
 
-    <div class="home-cards">
+    <div class="home-cards" id="home-cards">
       <!-- 1. Verify a card — public -->
       <article class="home-card">
         <div class="home-card-icon" aria-hidden="true">
@@ -109,7 +114,10 @@
         </div>
         <h3>التحقق من البطاقة</h3>
         <p>امسح رمز QR الخاص بالبطاقة أو الصق رابط التحقق لعرض بياناتها والتحقق منها.</p>
-        <button type="button" class="home-card-btn" (click)="focusVerify()">تحقق من بطاقة</button>
+        <ul class="home-card-links">
+          <li><button type="button" class="home-card-link" (click)="focusVerify()">تحقق من بطاقة</button></li>
+        </ul>
+        <button type="button" class="home-card-all" (click)="focusVerify()">عرض الكل</button>
       </article>
 
       <!-- 2. New card — staff only; disabled when logged out, never links to login -->
@@ -122,7 +130,10 @@
         </div>
         <h3>إدخال بطاقة جديدة</h3>
         <p>أدخل بيانات بطاقة جمركية جديدة واحفظها ليتم إنشاء رابط التحقق ورمز QR الخاص بها.</p>
-        <a *ngIf="isLoggedIn" class="home-card-btn" routerLink="/form">إدخال بطاقة</a>
+        <ul class="home-card-links" *ngIf="isLoggedIn">
+          <li><a class="home-card-link" routerLink="/form">إدخال بطاقة</a></li>
+        </ul>
+        <a *ngIf="isLoggedIn" class="home-card-all" routerLink="/form">عرض الكل</a>
         <p *ngIf="!isLoggedIn" class="home-card-staff">للموظفين فقط — عبر رابط الدخول المباشر</p>
       </article>
 
@@ -138,9 +149,40 @@
         </div>
         <h3>تنزيل وطباعة البطاقة</h3>
         <p>اطبع نسخة من البطاقة بصيغة PDF بنفس تصميم البطاقة الأصلية.</p>
-        <a *ngIf="isLoggedIn" class="home-card-btn" routerLink="/download">تنزيل وطباعة</a>
+        <ul class="home-card-links" *ngIf="isLoggedIn">
+          <li><a class="home-card-link" routerLink="/download">تنزيل وطباعة</a></li>
+        </ul>
+        <a *ngIf="isLoggedIn" class="home-card-all" routerLink="/download">عرض الكل</a>
         <p *ngIf="!isLoggedIn" class="home-card-staff">للموظفين فقط — عبر رابط الدخول المباشر</p>
       </article>
+    </div>
+  </section>
+
+  <!-- In numbers: our own true figures only. The reference's ZATCA figures
+       were cut off in the screenshot and are NOT copied here — no ZATCA
+       numbers are claimed; these are facts about this service itself. -->
+  <section class="home-numbers">
+    <div class="home-numbers-inner">
+      <h2 class="home-services-title">البطاقة الجمركية في أرقام</h2>
+      <p class="home-numbers-sub">أرقام حقيقية من هذه الخدمة.</p>
+      <div class="home-numbers-grid">
+        <div class="home-number">
+          <span class="home-number-value">3</span>
+          <span class="home-number-label">خدمات البطاقة</span>
+        </div>
+        <div class="home-number">
+          <span class="home-number-value">1</span>
+          <span class="home-number-label">رمز QR لكل بطاقة</span>
+        </div>
+        <div class="home-number">
+          <span class="home-number-value">0</span>
+          <span class="home-number-label">تسجيل دخول مطلوب للتحقق</span>
+        </div>
+        <div class="home-number">
+          <span class="home-number-value" dir="ltr">24/7</span>
+          <span class="home-number-label">التحقق متاح في أي وقت</span>
+        </div>
+      </div>
     </div>
   </section>
 

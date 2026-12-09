@@ -9,10 +9,12 @@ import { VerificationCardComponent } from '../verification-card/verification-car
 /**
  * Default (landing) page.
  *
- * Layout idea taken from the official ZATCA homepage — a green hero with the
- * main action, then service cards below — but this is our own page, not a
- * copy: own headline, own wording, no ZATCA logo, and the red Demo/Test
- * notice stays at the top.
+ * Layout idea taken from the official ZATCA homepage — a full-width green
+ * hero with the main action, then service cards below, then a numbers
+ * band — but this is our own page, not a copy: own headline, own wording,
+ * no ZATCA logo, no ZATCA service names or figures. The red Demo/Test
+ * notice was removed from this page on 2026-12-09 at Sameer's request
+ * (it stays on the login page only).
  *
  * Behaviour:
  *   - With a card id (?id=... from a scanned QR code) the page shows the
@@ -148,6 +150,11 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.goToSlide(0);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     this.verifyInputEl?.nativeElement.focus();
+  }
+
+  /** Scroll down to the service cards (the hero "learn more" button). */
+  scrollToServices(): void {
+    document.getElementById('home-services')?.scrollIntoView({ behavior: 'smooth' });
   }
 
   /** Go to the verification page for the pasted link or card id. */
